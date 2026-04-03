@@ -1,0 +1,31 @@
+# API keys - never commit
+env.sh
+.env_docker
+
+# Claude Code internal config
+.claude/
+
+# Generated media (large files, not code)
+audio/
+images/
+output/
+gen_videos/
+input_videos/
+temp/
+manifests/
+subtitles/
+logs/
+input/
+
+# Session / scratch
+session.txt
+scripts/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Docker build cache
+.dockerignore
