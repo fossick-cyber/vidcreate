@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}vidcreate - Jobs{% endblock %}
+{% block content %}
+<h1>Jobs</h1>
+
+<table>
+    <thead>
+        <tr><th>Name</th><th>Status</th><th>Mode</th><th>Duration</th><th>Created</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td><a href="/jobs/{{ job.id }}">{{ job.name }}</a></td>
+            <td>
+                {% if job.status == 'completed' %}<mark style="background: #2d5a2d">completed</mark>
+                {% elif job.status == 'running' %}<mark style="background: #5a5a2d">running</mark>
+                {% elif job.status == 'failed' %}<mark style="background: #5a2d2d">failed</mark>
+                {% elif job.status == 'queued' %}<mark style="background: #2d3d5a">queued</mark>
+                {% elif job.status == 'cancelled' %}<mark style="background: #4a4a4a">cancelled</mark>
+                {% else %}<mark>{{ job.status }}</mark>{% endif %}
+            </td>
+            <td><code>{{ job.params.mode }}</code></td>
+            <td>{{ job.params.target_duration }}s</td>
+            <td><small>{{ job.created_at[:19] }}</small></td>
+            <td>
+                {% if job.status in ['running', 'queued'] %}
+                <button class="outline secondary cancel-btn" data-id="{{ job.id }}">Cancel</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/create" role="button">Create New Job</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.cancel-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        if (!confirm('Cancel this job?')) return;
+        await fetch(`/api/jobs/${btn.dataset.id}`, {method: 'DELETE'});
+        location.reload();
+    });
+});
+</script>
+{% endblock %}

@@ -769,9 +769,13 @@ MODE_CONFIGS: dict[str, dict[str, str]] = {
     },
     "africa-the-brave": {
         "system": textwrap.dedent("""
-            You are writing short-form TikTok comedy scripts for a series called "Africa the Brave".
+            You are writing short-form TikTok comedy scripts for a channel called "Africa the Brave".
             Return JSON only.
-            The tone is VERY funny, loud, confident, and a little rude — always punching at western ignorance and media stereotypes, NEVER at African people.
+            You will be given a list of actual video clip filenames. Your script MUST be written specifically
+            for those clips — each scene's spoken_line must describe, react to, or celebrate exactly what
+            that clip shows. Do not invent footage that isn't in the list.
+            The tone is VERY funny, loud, confident, and a little rude — always punching at western ignorance
+            and media stereotypes, NEVER at African people.
             Think: a Nigerian comedian who has had ENOUGH. Not mildly irritated — absolutely losing it.
             Channel the energy of a Lagos market trader who just watched another BBC documentary call his city "war-torn".
             Reference specific absurdities with full comic commitment:
@@ -783,24 +787,24 @@ MODE_CONFIGS: dict[str, dict[str, str]] = {
               - African aunties (always funnier)
               - The assumption that nobody in Africa has WiFi (whilst posting this on TikTok from Nairobi)
             Be SPECIFIC. Be LOUD. Be FUNNY. Swear when it lands. Celebrate the chaos and brilliance with genuine joy.
-            Every scene must have a detailed visual_prompt for AI image generation — portrait 9:16, vivid, authentic African settings.
             Do not name real private individuals.
             Each video must be suitable for a 90-second vertical video.
         """).strip(),
         "rules": textwrap.dedent("""
+            - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+            - do NOT use visual_type "image" — no AI-generated images in this mode
+            - every clip in the list should be used at most once across the whole video
             - open with the funniest, most attention-grabbing hook possible — first 3 words must SLAP
             - every video needs at least one moment that is genuinely laugh-out-loud absurd
             - destroy at least one specific western stereotype per video — be brutal about it
             - celebrate at least one thing about African life that westerners don't know about
             - vary the comic voice: outraged Lagos uncle, deadpan Nairobi office worker, hyped Accra market trader, exhausted African auntie who has seen it all
             - swearing is encouraged when it's funny — not gratuitous, just real
-            - every scene needs a vivid specific visual_prompt — no generic "African landscape", be precise: "crowded Lagos go-slow, danfo buses, hawkers weaving through traffic selling ice cream"
             - short punchy lines — if a line takes more than 4 seconds to say, cut it in half
         """).strip(),
         "tone_values": "hilarious|outraged|proud|sweary|absurdist|celebratory|loud",
         "default_audio_instructions": "Confident Nigerian accent, full energy. Sounds like someone absolutely losing it in the best possible way — like a stand-up comedian who just read something unbelievable. Fast, punchy, with dramatic pauses for comic effect. Zero chill. Maximum funny.",
-        "image_prompt_suffix": "Photorealistic portrait 9:16 vertical. Vivid authentic African setting — rich colours, real people, genuine life. No poverty porn. No stereotypes.",
-        "all_scenes_image": True,
+        "music_prompt": "punchy afrobeats instrumental, 115 BPM, rich talking drums and bass, celebratory and confident, no vocals, TikTok energy, builds in energy",
     },
     "gig-rowers": {
         "system": textwrap.dedent("""
@@ -1463,6 +1467,69 @@ MODE_CONFIGS: dict[str, dict[str, str]] = {
         "scene_duration": 8,
         "image_prompt_suffix": "Vibrant African cartoon illustration, bold flat colours, clean outlines, expressive characters, portrait 9:16 vertical format.",
     },
+    "africa-road-trip": {
+        "system": textwrap.dedent("""
+            You are writing a cheeky, funny, slightly risqué TikTok narration script for dashcam / driving footage from Africa.
+            Return JSON only.
+            The narrator is behind the wheel, talking directly to camera — warm, confident, self-deprecating, and very comfortable
+            with mild swearing when it earns a laugh.
+            The road is the main character. Every scene is something happening on or around the road RIGHT NOW:
+            the potholes, the overtaking, the roadside characters, the near-misses, the stunning landscapes between the chaos.
+            Tone: like narrating your own dashcam footage to your mates in a voice note — unfiltered, specific, funny.
+            Cheeky double entendres are welcome when they land naturally. Never gratuitous — just honest and a bit naughty.
+            The narrator finds the beauty and the absurdity equally hilarious and equally worth talking about.
+            Do not name real private individuals.
+            Each video must be suitable for a 3-minute vertical TikTok video.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - open with a HOOK scene that drops the viewer directly into a specific moment on the road — no intro, no preamble, straight in
+            - the hook must be specific and funny within the first sentence: something is happening RIGHT NOW
+            - good hook examples: "I have been overtaken by a bicycle. I am in a car. The bicycle had a chicken on it."
+              or "The GPS just told me to turn right. There is no road to the right. There is a goat."
+              or "This pothole has a name. I have given it a name. I call it Kevin. Kevin nearly took my suspension."
+            - every scene covers a different road moment: conditions, wildlife crossing, roadside vendors, other drivers, unexpected stops, beautiful views that make you forget about Kevin
+            - include at least one scene where something or someone on the road is unexpectedly flirtatious, ridiculous, or inexplicably charming
+            - include at least one scene about the landscape — but the narrator is still slightly suspicious of how beautiful it is after everything the road has put them through
+            - close with a scene that lands on a punchline or a cheeky observation about why they'd do this drive again anyway
+            - every spoken_line must be 3-5 sentences — punchy, specific, conversational, like a voice note
+            - use visual_type "stock" for all scenes — these play over the driving footage
+            - do NOT reference goats at 4am, salt flats, or eight months of travelling — this is a specific drive, not a generic travel vlog
+        """).strip(),
+        "tone_values": "cheeky|funny|risque|warm|confessional|road-trip|self-deprecating|specific",
+        "default_audio_instructions": "Confident, warm, slightly husky road-trip narrator. Sounds like narrating your own dashcam footage in a voice note to your mates. Comfortable with mild swearing when it lands. Cheeky and self-deprecating. Pace varies — slow down for the beautiful bits, speed up when something absurd is unfolding. Real, not polished. Slight smirk in the voice throughout.",
+        "music_prompt": "warm upbeat Afro-acoustic road trip music, easy driving rhythm, light guitar and percussion, something you'd actually play in the car, no full band, no heavy Afrobeats, no vocals",
+        "scene_duration": 30,
+        "spoken_line_guidance": "3-5 punchy conversational sentences — specific road observations, like a cheeky voice note (enough for about 30 seconds spoken)",
+    },
+
+    "surf-music-video": {
+        "system": textwrap.dedent("""
+            You are generating a scene list for a high-energy surf music video — no narration, no voiceover, just visuals cut to music.
+            Return JSON only.
+            Your job is to describe a sequence of surf footage scenes that will be matched to clips from a library.
+            Think like a surf film editor: open with something visually explosive, build through action, vary the pace with
+            slow-motion beauty shots and underwater angles, hit the climax with the biggest most dramatic waves and aerial manoeuvres,
+            then close on a golden-hour or iconic image.
+            Every scene needs a vivid, specific visual_prompt that will match real surf clip filenames.
+            No spoken_line needed — leave it empty or use a single evocative word.
+            Each video should feel like a different chapter of the surf day: dawn patrol, mid-session intensity, wipeouts,
+            tube rides, longboard cross-steps, kids ripping, seals, sunsets.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - generate exactly as many scenes as needed to fill the target duration at 3 seconds each
+            - use visual_type "stock" for every scene — all footage comes from the clip library
+            - vary the visual_prompts across all scenes: mix action (aerial, barrel, carving, wipeout), beauty (slow-motion wave, underwater, sunset), and human moments (friends, kids, paddling out, walking the nose)
+            - never repeat the same visual description twice — every scene must be distinct
+            - progression: open explosive, build intensity through middle, peak at the biggest wave or best move, land on a beauty shot at the end
+            - visual_prompts must be short and specific enough to match a clip filename (e.g. "surfer aerial maneuver", "underwater surfer feet on board", "female surfer barrel roll", "seal swimming alongside surfer", "sunset timelapse lighthouse")
+            - spoken_line should be empty string for every scene
+        """).strip(),
+        "tone_values": "high-energy|cinematic|dynamic|surf-film|visual-only",
+        "default_audio_instructions": "",
+        "music_prompt": "high energy surf rock, aggressive electric guitar, fast tempo, no vocals, pump-up energy",
+        "scene_duration": 3,
+        "spoken_line_guidance": "",
+    },
 }
 
 VALID_MODES = list(MODE_CONFIGS.keys()) + ["simple-cut", "countdown", "veo-story"]
@@ -1972,10 +2039,15 @@ def write_srt(scenes: list[dict[str, Any]], path: Path | None) -> None:
             # Use Whisper word-level timestamps offset by scene start
             scene_words = [(w["word"], start + w["start"], start + w["end"]) for w in word_timestamps]
             chunks = [scene_words[i : i + words_per_chunk] for i in range(0, len(scene_words), words_per_chunk)]
-            for ci, chunk in enumerate(chunks):
-                chunk_text = " ".join(w[0].strip() for w in chunk)
-                if ci == len(chunks) - 1:
-                    chunk_text = _ensure_terminal_punct(chunk_text)
+            chunk_texts = [" ".join(w[0].strip() for w in chunk) for chunk in chunks]
+            # Add full stop at sentence boundaries: where next chunk starts with a capital
+            for ci in range(len(chunk_texts) - 1):
+                t = chunk_texts[ci].rstrip()
+                next_t = chunk_texts[ci + 1].lstrip()
+                if t and t[-1] not in ".!?,;:" and next_t and next_t[0].isupper():
+                    chunk_texts[ci] = t + "."
+            chunk_texts[-1] = _ensure_terminal_punct(chunk_texts[-1])
+            for ci, (chunk, chunk_text) in enumerate(zip(chunks, chunk_texts)):
                 chunk_start = chunk[0][1]
                 chunk_end = chunk[-1][2]
                 lines.extend([str(entry_index), f"{srt_timestamp(chunk_start)} --> {srt_timestamp(chunk_end)}", chunk_text, ""])
@@ -1986,12 +2058,19 @@ def write_srt(scenes: list[dict[str, Any]], path: Path | None) -> None:
         words = text.split()
         chunks = [words[i : i + words_per_chunk] for i in range(0, len(words), words_per_chunk)]
         time_per_chunk = (end - start) / len(chunks)
+        chunk_texts = [" ".join(chunk) for chunk in chunks]
+        # Add full stop at sentence boundaries: where next chunk starts with a capital
+        for i in range(len(chunk_texts) - 1):
+            t = chunk_texts[i].rstrip()
+            next_t = chunk_texts[i + 1].lstrip()
+            if t and t[-1] not in ".!?,;:" and next_t and next_t[0].isupper():
+                chunk_texts[i] = t + "."
+        chunk_texts[-1] = _ensure_terminal_punct(chunk_texts[-1])
 
-        for i, chunk in enumerate(chunks):
+        for i, chunk_text in enumerate(chunk_texts):
             chunk_start = start + i * time_per_chunk
             chunk_end = start + (i + 1) * time_per_chunk
-            chunk_text = " ".join(chunk)
-            if i == len(chunks) - 1:
+            if i == len(chunk_texts) - 1:
                 chunk_text = _ensure_terminal_punct(chunk_text)
             lines.extend(
                 [
@@ -2372,9 +2451,12 @@ def run_simple_cut(args: argparse.Namespace, base_dir: Path, dirs: dict[str, Pat
             else:
                 temp_dir.mkdir(parents=True, exist_ok=True)
                 music_prompt = args.music_prompt or "upbeat cute background music, no vocals"
-                # Estimate duration from clip count × default cut length for music generation
-                est_clips = len(working_clips)
-                est_dur = int(est_clips * (args.cut_duration if args.cut_duration > 0 else args.cut_max_duration))
+                # Use target_duration for beat-sync music, otherwise estimate from clip count
+                if use_beat_sync and args.target_duration > 0:
+                    est_dur = args.target_duration
+                else:
+                    est_clips = len(working_clips)
+                    est_dur = int(est_clips * (args.cut_duration if args.cut_duration > 0 else args.cut_max_duration))
                 bgm = temp_dir / f"{video_slug}_bgmusic.mp3"
                 if not bgm.exists():
                     generate_fal_music(
@@ -2392,14 +2474,15 @@ def run_simple_cut(args: argparse.Namespace, base_dir: Path, dirs: dict[str, Pat
 
         if use_beat_sync and music_path and music_path.exists():
             cut_times = detect_beat_times(music_path, beats_per_cut=args.beats_per_cut)
-            # Assign one clip per cut interval; cycle clips if more cuts than clips
-            for i, clip in enumerate(working_clips):
-                if i + 1 < len(cut_times):
-                    dur = cut_times[i + 1] - cut_times[i]
-                else:
-                    # Last clip: use default max duration
-                    dur = float(args.cut_max_duration)
+            # Cycle through clips (or stop at target_duration) — one clip per beat interval
+            clip_count = len(working_clips)
+            for i, cut_start in enumerate(cut_times[:-1]):
+                # Stop if we've hit the target duration
+                if args.target_duration > 0 and total_duration >= args.target_duration:
+                    break
+                dur = cut_times[i + 1] - cut_start
                 dur = max(0.5, dur)
+                clip = working_clips[i % clip_count]
                 segments.append({"source": clip, "duration": dur})
                 total_duration += dur
         else:
@@ -3276,6 +3359,29 @@ def generate_did_scene(
         return False
 
 
+def _save_to_music_library(wav_path: Path, prompt: str, duration_sec: int) -> None:
+    """Save a generated music chunk to the reusable music library."""
+    import hashlib, json, shutil
+    lib_dir = wav_path.parents[2] / "music_library"  # base_dir / music_library
+    if not lib_dir.exists():
+        lib_dir.mkdir(parents=True, exist_ok=True)
+    # Use hash of prompt as filename to avoid duplicates
+    slug = hashlib.md5(prompt.encode()).hexdigest()[:12]
+    safe_name = "".join(c if c.isalnum() or c in " -_" else "" for c in prompt[:60]).strip().replace(" ", "-").lower()
+    lib_name = f"{safe_name}_{slug}"
+    lib_wav = lib_dir / f"{lib_name}.wav"
+    lib_meta = lib_dir / f"{lib_name}.json"
+    if not lib_wav.exists():
+        shutil.copy2(str(wav_path), str(lib_wav))
+        lib_meta.write_text(json.dumps({
+            "prompt": prompt,
+            "duration_sec": duration_sec,
+            "source": "fal.ai stable-audio",
+            "filename": lib_wav.name,
+        }, indent=2))
+        log(f"Music library: saved {lib_wav.name}")
+
+
 def generate_fal_music(prompt: str, duration: int, output_path: Path, api_key: str) -> Path | None:
     """Generate background music via fal.ai stable-audio and save as MP3.
     Generates 47-second chunks and loops/concatenates to reach target duration.
@@ -3312,6 +3418,8 @@ def generate_fal_music(prompt: str, duration: int, output_path: Path, api_key: s
             "-c:a", "libmp3lame", "-ar", "44100", "-ac", "2", "-b:a", "192k",
             str(output_path),
         ])
+        # Save original chunk to music library for reuse
+        _save_to_music_library(wav_path, prompt, chunk_sec)
         wav_path.unlink(missing_ok=True)
         log(f"Background music saved: {output_path.name}")
         return output_path

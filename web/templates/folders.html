@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}vidcreate - Input Folders{% endblock %}
+{% block content %}
+<h1>Input Folders</h1>
+
+<h2>NAS (\\BigCheese)</h2>
+{% if nas_folders %}
+<table>
+    <thead><tr><th>Folder</th><th>Clips</th><th>Samples</th></tr></thead>
+    <tbody>
+        {% for folder in nas_folders %}
+        <tr>
+            <td><strong>{{ folder.name }}</strong></td>
+            <td>{{ folder.clip_count }}</td>
+            <td><small>{{ folder.sample_clips[:3] | join(', ') }}</small></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>NAS not accessible or empty.</p>
+{% endif %}
+
+<h2>Local (input_videos/)</h2>
+{% if local_folders %}
+<table>
+    <thead><tr><th>Folder</th><th>Clips</th><th>Samples</th></tr></thead>
+    <tbody>
+        {% for folder in local_folders %}
+        <tr>
+            <td><strong>{{ folder.name }}</strong></td>
+            <td>{{ folder.clip_count }}</td>
+            <td><small>{{ folder.sample_clips[:3] | join(', ') }}</small></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No local input folders found.</p>
+{% endif %}
+{% endblock %}

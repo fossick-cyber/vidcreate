@@ -1,0 +1,52 @@
+/* vidcreate web panel styles */
+
+nav {
+    border-bottom: 1px solid var(--pico-muted-border-color);
+    margin-bottom: 2rem;
+}
+
+pre {
+    background: #1a1a2e;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+article header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+video {
+    background: #000;
+}
+
+mark {
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+#live-indicator {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+details pre {
+    font-size: 0.8rem;
+}
+
+fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 1.5rem;
+}
+
+fieldset input[type="checkbox"] {
+    margin: 0;
+}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}vidcreate - {{ job.name if job else 'Not Found' }}{% endblock %}
+{% block content %}
+{% if job %}
+<hgroup>
+    <h1>{{ job.name }}</h1>
+    <p>
+        {% if job.status == 'completed' %}<mark style="background: #2d5a2d">completed</mark>
+        {% elif job.status == 'running' %}<mark style="background: #5a5a2d">running</mark>
+        {% elif job.status == 'failed' %}<mark style="background: #5a2d2d">failed</mark>
+        {% elif job.status == 'queued' %}<mark style="background: #2d3d5a">queued</mark>
+        {% else %}<mark>{{ job.status }}</mark>{% endif %}
+        &mdash; <code>{{ job.params.mode }}</code> / {{ job.params.target_duration }}s
+        {% if job.exit_code is not none %} / exit {{ job.exit_code }}{% endif %}
+    </p>
+</hgroup>
+
+<details>
+    <summary>Job Parameters</summary>
+    <pre><code>{{ job.params | tojson(indent=2) }}</code></pre>
+</details>
+
+<article>
+    <header>
+        Log Output
+        {% if job.status == 'running' %}
+        <span id="live-indicator" style="color: var(--pico-color-green-500)"> LIVE</span>
+        {% endif %}
+    </header>
+    <pre id="log-output" style="max-height: 70vh; overflow-y: auto; font-size: 0.75rem; line-height: 1.3;">{% for entry in logs %}{{ entry.line }}
+{% endfor %}</pre>
+</article>
+
+{% if job.status in ['running', 'queued'] %}
+<button class="secondary" id="cancel-btn">Cancel Job</button>
+{% endif %}
+
+{% else %}
+<p>Job not found.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if job and job.status == 'running' %}
+<script>
+const logEl = document.getElementById('log-output');
+const jobId = '{{ job.id }}';
+let ws;
+
+function connectWs() {
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(`${proto}//${location.host}/ws/jobs/${jobId}/logs`);
+
+    ws.onmessage = (e) => {
+        logEl.textContent += e.data + '\n';
+        logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    ws.onclose = () => {
+        setTimeout(connectWs, 2000);
+    };
+}
+
+connectWs();
+
+// Keep-alive ping
+setInterval(() => {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send('ping');
+    }
+}, 30000);
+</script>
+{% endif %}
+
+{% if job and job.status in ['running', 'queued'] %}
+<script>
+document.getElementById('cancel-btn')?.addEventListener('click', async () => {
+    if (!confirm('Cancel this job?')) return;
+    await fetch(`/api/jobs/{{ job.id }}`, {method: 'DELETE'});
+    location.reload();
+});
+</script>
+{% endif %}
+{% endblock %}

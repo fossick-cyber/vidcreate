@@ -1,6 +1,8 @@
 # API keys - never commit
 env.sh
 .env_docker
+client_secrets.json
+yt_token.pickle
 
 # Claude Code internal config
 .claude/
@@ -29,3 +31,7 @@ __pycache__/
 
 # Docker build cache
 .dockerignore
+
+music_library/*.mp3
+music_library/*.wav
+web/vidcreate.db

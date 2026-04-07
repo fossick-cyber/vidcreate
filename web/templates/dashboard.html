@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}vidcreate - Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="grid">
+    <article>
+        <header>Running Jobs</header>
+        {% if running %}
+        <ul>
+            {% for job in running %}
+            <li><a href="/jobs/{{ job.id }}">{{ job.name }}</a> <small>started {{ job.started_at }}</small></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No jobs running</p>
+        {% endif %}
+    </article>
+
+    <article>
+        <header>Queued</header>
+        {% if queued %}
+        <ul>
+            {% for job in queued %}
+            <li>{{ job.name }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Queue empty</p>
+        {% endif %}
+    </article>
+</div>
+
+<article>
+    <header>Recent Jobs</header>
+    <table>
+        <thead>
+            <tr><th>Name</th><th>Status</th><th>Mode</th><th>Created</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for job in recent %}
+            <tr>
+                <td><a href="/jobs/{{ job.id }}">{{ job.name }}</a></td>
+                <td>
+                    {% if job.status == 'completed' %}<span style="color: var(--pico-color-green-500)">completed</span>
+                    {% elif job.status == 'running' %}<span style="color: var(--pico-color-yellow-500)">running</span>
+                    {% elif job.status == 'failed' %}<span style="color: var(--pico-color-red-500)">failed</span>
+                    {% elif job.status == 'queued' %}<span style="color: var(--pico-color-blue-500)">queued</span>
+                    {% else %}{{ job.status }}{% endif %}
+                </td>
+                <td><code>{{ job.params.mode }}</code></td>
+                <td><small>{{ job.created_at[:19] }}</small></td>
+                <td><a href="/jobs/{{ job.id }}" role="button" class="outline secondary">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</article>
+
+<article>
+    <header>Output Folders</header>
+    <div class="grid">
+        {% for folder in output_folders %}
+        <div>
+            <strong>{{ folder.name }}</strong><br>
+            <small>{{ folder.video_count }} videos / {{ folder.total_size_mb }} MB</small>
+        </div>
+        {% endfor %}
+    </div>
+</article>
+
+<a href="/create" role="button">Create New Job</a>
+{% endblock %}

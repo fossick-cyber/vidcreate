@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}vidcreate - Videos{% endblock %}
+{% block content %}
+<h1>Output Videos</h1>
+
+{% for folder in output_folders %}
+<article>
+    <header>
+        <strong>{{ folder.name }}</strong>
+        <small>{{ folder.video_count }} videos / {{ folder.total_size_mb }} MB</small>
+    </header>
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        {% for video in folder.videos[:12] %}
+        <div>
+            <video controls preload="none" style="width: 100%; border-radius: 8px;" poster="">
+                <source src="/api/videos/{{ folder.name }}/play/{{ video }}" type="video/mp4">
+            </video>
+            <small>{{ video }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% if folder.video_count > 12 %}
+    <p><small>... and {{ folder.video_count - 12 }} more</small></p>
+    {% endif %}
+</article>
+{% endfor %}
+
+{% if not output_folders %}
+<p>No output videos found.</p>
+{% endif %}
+{% endblock %}

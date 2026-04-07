@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}vidcreate - New Job{% endblock %}
+{% block content %}
+<h1>Create Job</h1>
+
+<form id="job-form">
+    <label>Job Name
+        <input type="text" name="name" required placeholder="e.g. Safari Big Cats YouTube">
+    </label>
+
+    <div class="grid">
+        <label>Subject / Town Slug
+            <input type="text" name="town" required placeholder="e.g. africa-big-cats-savanna">
+        </label>
+        <label>Display Name (optional)
+            <input type="text" name="town_display" placeholder="e.g. Africa's Big Cats">
+        </label>
+    </div>
+
+    <div class="grid">
+        <label>Mode
+            <select name="mode">
+                {% for mode in modes %}
+                <option value="{{ mode }}" {% if mode == 'africa-the-brave' %}selected{% endif %}>{{ mode }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>TTS Voice
+            <select name="tts_voice">
+                <option value="">Default (marin)</option>
+                {% for voice in tts_voices %}
+                <option value="{{ voice }}">{{ voice }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+
+    <div class="grid">
+        <label>Source Folder (NAS)
+            <input type="text" name="source_folder" placeholder="e.g. Africa safari 16-9">
+        </label>
+        <label>Output Directory (optional)
+            <input type="text" name="output_dir" placeholder="e.g. /opt/vidcreate/output/safari">
+        </label>
+    </div>
+
+    <div class="grid">
+        <label>Duration (seconds)
+            <input type="number" name="target_duration" value="90" min="10" max="900">
+        </label>
+        <label>Audio Speed
+            <input type="number" name="audio_speed" value="1.0" min="0.5" max="2.0" step="0.1">
+        </label>
+        <label>Seed
+            <input type="number" name="seed" value="42">
+        </label>
+    </div>
+
+    <div class="grid">
+        <label>Music Volume
+            <input type="number" name="music_volume" value="0.12" min="0" max="1" step="0.01">
+        </label>
+        <label>Clip Max Duration
+            <input type="number" name="clip_max_duration" value="0" min="0" step="1">
+        </label>
+        <label>Beats Per Cut
+            <input type="number" name="beats_per_cut" value="4" min="1" max="16">
+        </label>
+    </div>
+
+    <label>Clip Filter (comma-separated keywords)
+        <input type="text" name="clip_filter" placeholder="e.g. barrel,tube,emerging">
+    </label>
+
+    <label>Music Prompt (optional)
+        <input type="text" name="music_prompt" placeholder="e.g. cinematic orchestral underscore, BBC style">
+    </label>
+
+    <label>Audio Instructions (optional)
+        <textarea name="audio_instructions" rows="2" placeholder="Voice direction for TTS"></textarea>
+    </label>
+
+    <fieldset>
+        <legend>Options</legend>
+        <label><input type="checkbox" name="render" checked> Render video</label>
+        <label><input type="checkbox" name="generate_music" checked> Generate music</label>
+        <label><input type="checkbox" name="landscape"> Landscape (16:9)</label>
+        <label><input type="checkbox" name="long_form"> Long-form YouTube mode</label>
+        <label><input type="checkbox" name="music_only"> Music only (no narration)</label>
+        <label><input type="checkbox" name="cut_to_beat"> Cut to beat</label>
+    </fieldset>
+
+    <button type="submit">Queue Job</button>
+</form>
+
+<div id="result" style="display:none">
+    <article>
+        <p id="result-text"></p>
+        <a id="result-link" href="#" role="button" class="outline">View Job</a>
+    </article>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('job-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const fd = new FormData(form);
+
+    const body = {
+        name: fd.get('name'),
+        params: {
+            town: fd.get('town'),
+            mode: fd.get('mode'),
+            source_folder: fd.get('source_folder') || '',
+            town_display: fd.get('town_display') || '',
+            target_duration: parseInt(fd.get('target_duration')),
+            audio_speed: parseFloat(fd.get('audio_speed')),
+            seed: parseInt(fd.get('seed')),
+            music_volume: parseFloat(fd.get('music_volume')),
+            clip_max_duration: parseFloat(fd.get('clip_max_duration')),
+            beats_per_cut: parseInt(fd.get('beats_per_cut')),
+            clip_filter: fd.get('clip_filter') || '',
+            music_prompt: fd.get('music_prompt') || '',
+            audio_instructions: fd.get('audio_instructions') || '',
+            tts_voice: fd.get('tts_voice') || '',
+            output_dir: fd.get('output_dir') || '',
+            render: fd.has('render'),
+            generate_music: fd.has('generate_music'),
+            landscape: fd.has('landscape'),
+            long_form: fd.has('long_form'),
+            music_only: fd.has('music_only'),
+            cut_to_beat: fd.has('cut_to_beat'),
+            count_per_town: 1,
+        }
+    };
+
+    const res = await fetch('/api/jobs', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result-text').textContent = `Job queued: ${data.name}`;
+    document.getElementById('result-link').href = `/jobs/${data.id}`;
+});
+</script>
+{% endblock %}
