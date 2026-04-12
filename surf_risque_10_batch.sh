@@ -12,7 +12,7 @@ BASE="D:/video outs/auto/vidcreate"
 VEO="/mnt/veo"
 SURF_FOLDER="surfing"
 
-CHEEKY_VOICE="Warm, cheeky narrator who finds surfers incredibly attractive and cannot stop noticing. Playful innuendo on every line — the wetsuit, the paddling, the riding, the wipeouts — everything sounds suggestive and the narrator knows it. Flirty and admiring, never crude or sweary. Think Love Island narrator meets surf documentary. Pacing: slow and suggestive on the good bits, quick and breathless when impressed. Absolutely no swearing — just raised eyebrows and knowing smiles you can hear."
+CHEEKY_VOICE="Warm, flirty narrator who finds surfers incredibly attractive and absolutely cannot help themselves. Every line drips with sexual innuendo — the wetsuit clinging, the mounting, the riding, the going down, the getting wet — everything sounds suggestive and the narrator knows exactly what they are doing. Admiring and breathless. Never swears — not even mild swearing — but the double entendres are constant and deliberate. Think Love Island narrator who used to write romance novels. Pacing: slow and breathy on the attractive bits, quick and flustered when someone looks particularly good. Zero swear words. Maximum raised eyebrows."
 
 mkdir -p "$BASE/output/surf risque"
 mkdir -p "$BASE/logs"
@@ -40,11 +40,12 @@ run_cheeky_video() {
       --town-display \"\$TOWN_DISPLAY\" \
       --mode cornish-surf-comedy \
       --count-per-town 1 \
-      --target-duration 90 \
+      --target-duration 150 \
       --audio-speed 1.0 \
       --generate-music \
       --music-volume 0.12 \
       --seed $SEED \
+      --clip-max-duration 8 \
       --audio-instructions \"\$VOICE_DIR\" \
       --output-dir /opt/vidcreate/output/surf\ risque \
       --render"

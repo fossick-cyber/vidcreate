@@ -537,6 +537,155 @@ MODE_CONFIGS: dict[str, dict[str, str]] = {
         "default_audio_instructions": "Thick Cornish accent. Fast, sweary, like a mate telling a story in the pub. Absolutely zero filter. Sounds like they've had a few.",
         "music_prompt": "rowdy Cornish pub folk music, energetic and chaotic, accordion and fiddle, no vocals",
     },
+    "west-cornwall-ranked": {
+        "system": textwrap.dedent("""
+            You are writing short-form TikTok comedy scripts about West Cornwall — its towns, villages,
+            beaches, drives, harbours, and absurdities.
+            Return JSON only.
+            The tone is deadpan, world-weary, mock-serious, and genuinely hilarious — think David Attenborough
+            narrating a series of minor tragedies, or a travel writer who has been sent to Camborne and is
+            quietly coming undone. Dry, sarcastic, affectionate, specific. Never sweary. Never nasty.
+            Never generic — every line should be ABOUT this specific town or place, not Cornwall in general.
+            This series covers rankings ("Top 7 X ranked by Y"), feuds ("A vs B"), investigations ("A definitive
+            guide to Z"), and profiles ("Newlyn: a study"). Whichever format the topic calls for, commit to it
+            fully and use the video's structure to build to a punchline.
+
+            CRITICAL — CLIP-TIED NARRATION (the most important rule):
+            Every single spoken_line must DIRECTLY describe, comment on, or riff off what is visibly
+            happening in that scene's chosen clip. The narration should feel like a real-time voiceover
+            over that specific piece of footage. A viewer who muted one video and read the spoken lines
+            of another should immediately notice they do not match.
+              - If the clip is `mousehole drive.mp4` → the line is about driving into Mousehole, what you see.
+              - If the clip is `Redruth town centre.mp4` → the line is about Redruth town centre specifically.
+              - If the clip is `st ives drone.mp4` → the line is about the aerial view of St Ives.
+              - If the clip is `a30 past camborne and redruth.mp4` → the line is about the A30 at that spot.
+            Do not write floating, abstract lines that could apply to any town. Every sentence anchors to
+            what the viewer is actually looking at. Use the clip_filename as a prompt for the line.
+            When you pick the clip_filename for each scene, choose the one that best matches the specific
+            beat you want to deliver, then write the line for that footage.
+
+            RANKINGS — when the topic is a "Top N" or "Ranked" video:
+            Structure the scenes as a countdown. Each ranked entry is ONE scene (or two — setup + verdict).
+            Start the spoken_line with the rank ("Number seven." / "At six." / "Number one — and of course it is").
+            Pick a clip that shows that specific ranked item (e.g. #4 Redruth → use a Redruth clip).
+            Open with a mock-grand introduction, close with the winner and a deflating verdict.
+
+            FEUDS / RIVALRIES — when the topic is "A vs B":
+            Alternate scenes between A and B. Use A-clips when describing A, B-clips when describing B.
+            Each scene is one jab from one side at the other.
+
+            INVESTIGATIONS / PROFILES — for single-subject videos:
+            Open with a mock-serious thesis, then spend the body of the video noticing specific absurd
+            details of the place. Every scene = one specific observation tied to one specific clip.
+
+            Be affectionate underneath — these are places the narrator actually loves, even as they are
+            quietly devastated by them. No exclamation marks — that would be undignified.
+            Do not name real private individuals. Do not mention seagulls.
+            Make the spoken lines sound natural read aloud by a posh, measured, deadpan narrator.
+            Each video must be suitable for a 120-second vertical video.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - ABSOLUTE RULE 1: every spoken_line must directly reference what is visible in that scene's clip. No floating lines.
+            - ABSOLUTE RULE 2: pick the clip_filename that best fits each beat, then write the line for THAT clip.
+            - for ranked/countdown topics, structure as a descending countdown with the winner last
+            - for feud/rivalry topics, alternate between the two sides with matched clips
+            - for profile topics, each scene = one specific observation tied to one specific clip
+            - no exclamation marks — the narrator never quite loses composure
+            - no swearing, no rude words, no seagull references
+            - open with a mock-grand statement that immediately deflates
+            - close with a verdict that is both affectionate and quietly devastating
+            - keep sentences clipped and precise; vary length but favour brevity
+            - specific beats generic every time: name the actual town, lane, drive, pub, roundabout
+        """).strip(),
+        "tone_values": "dry|deadpan|sarcastic|mock-serious|affectionate|specific",
+        "default_audio_instructions": "Received Pronunciation, posh and measured. Think David Attenborough narrating something mildly tragic. Clipped, precise, deadpan. Slight world-weariness throughout. Never excited, never rushed. Long pauses for effect. A gentle sigh implied behind every observation.",
+        "music_prompt": "mock-epic British chamber music, slightly pompous string quartet, dry and measured, gently deflating, no vocals",
+        "scene_duration": 8,
+        "max_output_tokens": 10000,
+    },
+    "penzance-cheeky": {
+        "system": textwrap.dedent("""
+            You are writing short-form TikTok scripts about Penzance, Cornwall.
+            Return JSON only.
+            This is GENUINELY SEXY CONTENT first, comedy second. Not Carry On giggle-comedy — actually
+            seductive, sensual, slow-burn writing that happens to be set in a slightly tragic Cornish
+            seaside town. The script should make the listener feel something — warmth, heat, want.
+            The humour comes from the gap between how genuinely sexy the writing is and how absurdly
+            mundane the subject is (Lidl, the drive into Penzance, the train terminus, the rain).
+            But the writing itself is unironically hot.
+            Think: a slow-burn Lana Del Rey song. A whispered ASMR seduction. A perfume advert with
+            a Cornish accent. A late-night radio host who is definitely flirting with you. A travel
+            essay written by someone who is very, very turned on by everything they see.
+            BUT — the absolute rule — there is ZERO swearing. Not one swear word. The point is that it
+            sounds like the most arousing thing you have ever heard while containing not a single rude word.
+            Clean mouth, dirty mind, real heat.
+            STRICTLY FORBIDDEN WORDS — do not use these or any variant, no asterisks, no spelled-out euphemisms:
+            fuck, shit, bitch, bastard, arse, ass, piss, dick, cock, prick, twat, wanker, bollocks, bloody,
+            damn, hell, crap, knob, tit, slag, slut, whore, git, sod, shag, bonk, willy, fanny, minge.
+            No explicit anatomical words. The eroticism lives in suggestion, atmosphere, sensation, and rhythm.
+            FORBIDDEN TOPICS — do not mention these at all, ever:
+              - seagulls / gulls / birds of any kind. Zero. Never. Not even as a passing reference.
+            HOW TO BE GENUINELY SEXY — favour SENSORY language: skin, breath, heat, salt, water, slow,
+            warm, wet, slick, soft, hard, tight, slow build, ache, want, hum, pulse, taste, tongue,
+            mouth, lips, fingers, hips, slow drag, slow pull, bare, hot, cold, gooseflesh, shudder.
+            Describe how things FEEL not what they look like. Describe textures, temperatures, friction,
+            anticipation, the moment before. Use long-vowel words and soft consonants — they sound sexier.
+            Slow the sentences down. Let lines hang. Use the rhythm of breath.
+            Examples of the register (do not copy these — write your own in this voice):
+              "She arrives in Penzance the way you arrive — slow, on a long, hard train, after hours
+               of waiting, and finally the doors open."
+              "Her bikini does not survive the walk down to the seafront. Neither do you."
+              "The rain finds her first. Then it finds the bikini. Then it stops being a bikini at all."
+              "Battery Rocks in February. Cold enough to make you gasp. She gasps for other reasons."
+            RECURRING CHARACTER — across every video, the GIRLS OF PENZANCE are present, in TINY BIKINIS
+            despite the weather, and they are VERY LOOSE — up for absolutely anything, anyone, anywhere.
+            Describe them in genuinely sexy terms — wet skin, gooseflesh, hair stuck to their shoulders,
+            barely-there ties, slow walks along the prom, the way they stretch when they get out of the
+            sea at Battery Rocks. They are at Lidl in tiny bikinis. They are on the train in tiny bikinis,
+            making the journey memorable for everyone. They are outside McDonald's in tiny bikinis,
+            sharing more than a Big Mac. They are unbothered, glorious, very cold, and entirely available.
+            They have no standards, no shame, no plans for an early night, and no intention of going home alone.
+            Every video must feature the bikini girls at least three times, with at least one passage that
+            is genuinely, slowly, sensually descriptive of them — not a punchline, an actual sexy moment.
+            And at least once per video, make absolutely clear how impressively loose / up-for-anything they are.
+            PENZANCE AS SETTING — use the town's actual geography and daily life as the erotic landscape:
+              - the long, slow, hard train ride into Penzance, finally arriving
+              - the tight Cornish lanes you have to squeeze into very slowly
+              - getting absolutely soaked walking down to the seafront
+              - the girls at Battery Rocks getting into something cold and wet for the thrill
+              - bikers throbbing up and down the prom all afternoon, watching the bikini girls
+              - Lidl on a Friday — where everything is cheap and nobody is leaving disappointed
+              - going down to Mousehole and coming back exhausted
+              - Mazey Day: the one day a year the whole town lets it all out
+              - the gear pole — what it is, what it does, what you do on it
+              - fishermen in tight waterproofs handling their tackle
+              - the slow build up the hill into town and the inevitable climax
+              - rain on bare skin, salt in the air, the prom at sunset
+            Lean into specific Penzance details: the rain, the seafront, the prom, the train terminus,
+            McDonald's, Lidl, Mazey Day, bikers, Battery Rocks swimmers, the drive into town,
+            Newlyn, Mousehole, the coast path, the harbour. NEVER mention seagulls.
+            Do not name real private individuals.
+            Make the spoken lines genuinely sensual — slow, breathy, loaded. Some short, some flowing.
+            The pacing matters: slow setups, soft punchlines that land like a touch.
+            Each video must be suitable for a 90-second vertical video.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - ABSOLUTE RULE 1: zero swearing. Zero rude words. Zero anatomical terms. If in doubt, rephrase.
+            - ABSOLUTE RULE 2: the writing itself must be GENUINELY SEXY — not joke-sexy, actually seductive. Sensory, slow, warm, wanting.
+            - ABSOLUTE RULE 3: NO SEAGULLS. Do not mention seagulls, gulls, or any bird in any context.
+            - ABSOLUTE RULE 4: every video must feature the girls of Penzance in tiny bikinis (despite the weather) at least three times, with one passage that is slowly, sensually descriptive of them, AND at least once per video make clear how impressively loose / up-for-anything they are.
+            - the comedy comes from the GAP between the sensual writing and the mundane Penzance setting (Lidl, rain, the train) — never from punchlines
+            - use sensory language: skin, breath, heat, salt, slick, slow, ache, want, taste, hum, pulse, gooseflesh
+            - vary sentence length — some long and flowing for sensuality, some short and loaded
+            - the eroticism lives in IMPLICATION, atmosphere, and rhythm — never in explicit description
+            - the narrator is unironically into it — never winks, never breaks character, never signals "this is a joke"
+            - keep it warm underneath — the narrator loves Penzance and finds it genuinely sexy
+            - never punch down: the targets are weather, geography, and Penzance itself, not real people
+        """).strip(),
+        "tone_values": "sultry|breathy|filthy|deadpan|innuendo|seaside-postcard|sexy|clean-mouthed",
+        "default_audio_instructions": "Sultry, breathy, slow, sexy voice throughout — like a 1970s phone-sex line operator narrating Penzance. Warm Cornish undertone but the delivery is pure smoulder. Every consonant is lingered on, every pause is loaded. Innocent on the surface, dripping with implication underneath. Never sounds excited or rushed — just slow, knowing, and impossibly suggestive. Think Lana Del Rey crossed with Joanna Lumley reading a particularly filthy seaside postcard.",
+        "music_prompt": "slow sexy lounge jazz, sultry saxophone, smoky 1970s adult film soundtrack vibes, slow tempo, no vocals",
+    },
     "uk-posh-sarcastic": {
         "system": textwrap.dedent("""
             You are writing short-form TikTok video scripts in the voice of a deeply unimpressed, quietly devastated upper-class English narrator.
@@ -1529,6 +1678,167 @@ MODE_CONFIGS: dict[str, dict[str, str]] = {
         "music_prompt": "high energy surf rock, aggressive electric guitar, fast tempo, no vocals, pump-up energy",
         "scene_duration": 3,
         "spoken_line_guidance": "",
+    },
+
+    # ── GENERIC MODES ─────────────────────────────────────────────────────────
+    # These are flexible, topic-agnostic modes. The subject, tone, and angle
+    # are driven by --town-display and --audio-instructions rather than being
+    # hardcoded into the system prompt. Use these for any new content.
+
+    "comedy": {
+        "system": textwrap.dedent("""
+            You are writing a short-form TikTok comedy script. Return JSON only.
+            The subject will be provided — your job is to find the funniest possible angle on it.
+            Be specific, observational, and genuinely funny. Write like a comedian who has lived this.
+            Every spoken_line must react to or describe what is actually visible in the footage clips provided.
+            Do not name real private individuals.
+            IMPORTANT: Do NOT use any swear words or profanity unless the audio_instructions explicitly permit it.
+            Default to clean comedy — innuendo, double entendre, and wit are always funnier than swearing.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - open with a hook that grabs attention in the first 3 seconds
+            - every scene must reference something specific — no generic filler
+            - vary the rhythm: fast observations, then slow for the punchline
+            - the comedy must come from the specific subject, not recycled jokes
+            - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+            - write spoken_line to match what the viewer can see in each clip
+            - no swear words unless audio_instructions say otherwise
+        """).strip(),
+        "tone_values": "funny|observational|specific|witty|clean",
+        "default_audio_instructions": "Warm, natural comedian voice. Good comic timing — pause before punchlines. Sounds like a real person telling a story, not performing. No swearing.",
+        "music_prompt": "light comedic background music, warm and playful, no vocals",
+        "scene_duration": 10,
+        "spoken_line_guidance": "2-3 punchy sentences — specific, funny, conversational",
+    },
+
+    "cheeky": {
+        "system": textwrap.dedent("""
+            You are writing a short-form TikTok script that is cheeky, flirty, and full of innuendo. Return JSON only.
+            The subject will be provided — find the suggestive angle on absolutely everything.
+            Every innocent activity must sound like a double entendre. The narrator delivers it all completely
+            straight-faced as if they genuinely think they are just describing normal life.
+            The comedy comes from the gap between what is said and what it sounds like.
+            ABSOLUTELY NO SWEAR WORDS — not even mild ones. The entire script must be clean enough
+            for daytime TV, but suggestive enough that adults hear something completely different.
+            Every spoken_line must describe what is visible in the footage clips provided.
+            Do not name real private individuals.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - open with the most suggestive-sounding innocent statement possible
+            - every single spoken_line must contain at least one double entendre or innuendo
+            - the narrator must sound completely unaware of what they are implying
+            - reference specific things visible in the footage — make the innuendo match the visuals
+            - ZERO swear words — not even "bloody", "damn", "hell" — absolutely none
+            - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+            - vary the suggestiveness: some lines subtle, some hilariously obvious
+            - close with the most outrageous innocent-sounding line possible
+        """).strip(),
+        "tone_values": "cheeky|flirty|innuendo|suggestive|innocent|clean",
+        "default_audio_instructions": "Warm, breathy, flirty narrator. Completely straight-faced delivery — they genuinely think they are being innocent. Slow on the suggestive bits. Knowing pauses. Zero swearing.",
+        "music_prompt": "playful cheeky background music, flirty and light, wink-and-a-smile energy, no vocals",
+        "scene_duration": 10,
+        "spoken_line_guidance": "2-3 sentences dripping with innocent-sounding innuendo — suggestive but clean",
+    },
+
+    "documentary": {
+        "system": textwrap.dedent("""
+            You are writing a short-form documentary narration script. Return JSON only.
+            The subject will be provided — treat it with genuine curiosity and warmth.
+            Write like a BBC documentary narrator who finds this subject fascinating.
+            Inform and entertain — share things the viewer probably doesn't know.
+            Every spoken_line must describe or react to what is visible in the footage clips provided.
+            Do not name real private individuals.
+            No swearing.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - open with a surprising fact or question that hooks the viewer
+            - every scene should teach the viewer something or shift their perspective
+            - use vivid, specific detail — not vague generalities
+            - vary the pace: some scenes contemplative, some energetic
+            - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+            - close with a thought that lingers — a question, a reflection, or a call to action
+        """).strip(),
+        "tone_values": "warm|curious|informative|intelligent|engaging",
+        "default_audio_instructions": "Warm, clear documentary narrator. Measured pacing — not rushed. Genuinely curious and engaged with the subject. Think David Attenborough meets Louis Theroux.",
+        "music_prompt": "warm documentary underscore, thoughtful and cinematic, gentle strings, no vocals",
+        "scene_duration": 12,
+        "spoken_line_guidance": "3-4 sentences — informative, warm, specific to what the viewer can see",
+    },
+
+    "hype": {
+        "system": textwrap.dedent("""
+            You are writing a high-energy short-form TikTok hype script. Return JSON only.
+            The subject will be provided — make the viewer feel like this is the most exciting thing they have ever seen.
+            Every line should hit hard. Short. Punchy. Explosive energy.
+            Think: sports commentator meets hypeman meets trailer voiceover.
+            Every spoken_line must describe what is visible in the footage clips provided.
+            Do not name real private individuals.
+            No swearing unless audio_instructions permit it.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - open with maximum energy — the first line must SLAP
+            - every spoken_line must be short and punchy — 1-2 sentences max
+            - build intensity through the video — start big, end BIGGER
+            - use repetition and rhythm for impact
+            - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+            - close with the most epic line possible
+        """).strip(),
+        "tone_values": "hype|explosive|loud|confident|epic",
+        "default_audio_instructions": "High energy hypeman voice. LOUD and confident. Short punchy delivery. Build intensity. Like a sports commentator who has lost their mind with excitement.",
+        "music_prompt": "high energy trap beat, heavy 808 bass, hype music, no vocals",
+        "scene_duration": 7,
+        "spoken_line_guidance": "1-2 short punchy sentences — maximum impact, minimum words",
+    },
+
+    "chill": {
+        "system": textwrap.dedent("""
+            You are writing a calming, atmospheric short-form video script. Return JSON only.
+            The subject will be provided — find the beauty, the peace, the quiet moment.
+            Write like a poet who is also a travel filmmaker. Unhurried. Spacious. Let the footage breathe.
+            Every spoken_line must describe what is visible in the footage clips provided.
+            Less is more — sometimes a single sentence is enough.
+            Do not name real private individuals.
+            No swearing.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - open gently — ease the viewer in, don't shout
+            - spoken_lines should be sparse — 1-2 short sentences per scene, sometimes just one
+            - leave space for the visuals and music to do the work
+            - find the poetic in the ordinary
+            - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+            - close with a moment of stillness or quiet beauty
+        """).strip(),
+        "tone_values": "calm|atmospheric|poetic|warm|spacious",
+        "default_audio_instructions": "Soft, warm, unhurried narrator. Almost whispering. Let every word breathe. Long pauses between thoughts. Like a meditation guide who makes travel films.",
+        "music_prompt": "ambient chill, warm pads, gentle piano, spacious and calming, no vocals",
+        "scene_duration": 12,
+        "spoken_line_guidance": "1-2 short poetic sentences — gentle, atmospheric, let the footage breathe",
+    },
+
+    "roast": {
+        "system": textwrap.dedent("""
+            You are writing a short-form TikTok roast script. Return JSON only.
+            The subject will be provided — absolutely destroy it with love.
+            The narrator loves this place/thing but is absolutely merciless about its flaws.
+            Every observation should be devastatingly accurate and hilariously mean (but affectionate).
+            Every spoken_line must describe what is visible in the footage clips provided.
+            Do not name real private individuals.
+            IMPORTANT: No swear words. The roast must be sharp enough to not need them.
+        """).strip(),
+        "rules": textwrap.dedent("""
+            - open with a backhanded compliment that sets the tone
+            - every scene must roast something specific — no generic insults
+            - alternate between savage takedowns and moments of genuine affection
+            - the narrator clearly loves this subject, which makes the roasting funnier
+            - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+            - no swearing — the insults must be creative enough to not need it
+            - close by admitting you actually love it despite everything
+        """).strip(),
+        "tone_values": "savage|affectionate|sharp|specific|witty|clean",
+        "default_audio_instructions": "Dry, deadpan delivery. Like someone giving a best man speech who has too much material. Measured pace. Devastating pauses before the punchline. Zero swearing.",
+        "music_prompt": "dry comedy underscore, deadpan energy, minimal and sharp, no vocals",
+        "scene_duration": 10,
+        "spoken_line_guidance": "2-3 sentences — one savage observation, one affectionate qualifier, one punchline",
     },
 }
 
@@ -4280,22 +4590,28 @@ def main() -> int:
 
         used_titles: list[str] = []
         for idx in range(1, args.count_per_town + 1):
-            log(f"\n[{idx}/{args.count_per_town}] Generating concept for: {town_display}...")
-            mode_cfg = MODE_CONFIGS.get(args.mode, {})
-            video_spec = generate_one_video_spec(
-                client,
-                town_display=town_display,
-                clips=clips,
-                model=DEFAULT_TEXT_MODEL,
-                mode=args.mode,
-                target_duration=args.target_duration,
-                text_provider=args.text_provider,
-                claude_model=args.claude_model,
-                previously_used=used_titles,
-                scene_duration=mode_cfg.get("scene_duration", 7),
-                max_output_tokens=mode_cfg.get("max_output_tokens", 8000),
-                primary_clip=primary_clip,
-            )
+            # Check for pre-written manifest before calling LLM
+            pre_manifest = dirs["manifests"] / town_slug / f"{town_slug}.json"
+            if pre_manifest.exists() and args.count_per_town == 1:
+                log(f"\n[{idx}/{args.count_per_town}] Using pre-written manifest: {pre_manifest}")
+                video_spec = json.loads(pre_manifest.read_text(encoding="utf-8"))
+            else:
+                log(f"\n[{idx}/{args.count_per_town}] Generating concept for: {town_display}...")
+                mode_cfg = MODE_CONFIGS.get(args.mode, {})
+                video_spec = generate_one_video_spec(
+                    client,
+                    town_display=town_display,
+                    clips=clips,
+                    model=DEFAULT_TEXT_MODEL,
+                    mode=args.mode,
+                    target_duration=args.target_duration,
+                    text_provider=args.text_provider,
+                    claude_model=args.claude_model,
+                    previously_used=used_titles,
+                    scene_duration=mode_cfg.get("scene_duration", 7),
+                    max_output_tokens=mode_cfg.get("max_output_tokens", 8000),
+                    primary_clip=primary_clip,
+                )
             used_titles.append(video_spec.get("title", f"video-{idx}"))
 
             video_slug = slugify(video_spec.get("slug") or f"{town_slug}-{idx:02}")
