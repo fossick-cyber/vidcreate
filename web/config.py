@@ -26,7 +26,6 @@ MODES = [
     "africa-the-brave",
     "african-stories",
     "african-comedy",
-    "africa-hero",
     "africa-hero-comedy",
     "africa-road-trip",
     "surf-rude",
