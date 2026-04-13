@@ -45,6 +45,13 @@ from typing import Any, Iterable
 
 import requests
 
+try:
+    import yaml  # type: ignore
+    _YAML_AVAILABLE = True
+except ImportError:
+    yaml = None  # type: ignore
+    _YAML_AVAILABLE = False
+
 def load_env_sh(path: str) -> None:
     env_path = Path(path)
     if not env_path.exists():
@@ -537,72 +544,7 @@ MODE_CONFIGS: dict[str, dict[str, str]] = {
         "default_audio_instructions": "Thick Cornish accent. Fast, sweary, like a mate telling a story in the pub. Absolutely zero filter. Sounds like they've had a few.",
         "music_prompt": "rowdy Cornish pub folk music, energetic and chaotic, accordion and fiddle, no vocals",
     },
-    "west-cornwall-ranked": {
-        "system": textwrap.dedent("""
-            You are writing short-form TikTok comedy scripts about West Cornwall — its towns, villages,
-            beaches, drives, harbours, and absurdities.
-            Return JSON only.
-            The tone is deadpan, world-weary, mock-serious, and genuinely hilarious — think David Attenborough
-            narrating a series of minor tragedies, or a travel writer who has been sent to Camborne and is
-            quietly coming undone. Dry, sarcastic, affectionate, specific. Never sweary. Never nasty.
-            Never generic — every line should be ABOUT this specific town or place, not Cornwall in general.
-            This series covers rankings ("Top 7 X ranked by Y"), feuds ("A vs B"), investigations ("A definitive
-            guide to Z"), and profiles ("Newlyn: a study"). Whichever format the topic calls for, commit to it
-            fully and use the video's structure to build to a punchline.
-
-            CRITICAL — CLIP-TIED NARRATION (the most important rule):
-            Every single spoken_line must DIRECTLY describe, comment on, or riff off what is visibly
-            happening in that scene's chosen clip. The narration should feel like a real-time voiceover
-            over that specific piece of footage. A viewer who muted one video and read the spoken lines
-            of another should immediately notice they do not match.
-              - If the clip is `mousehole drive.mp4` → the line is about driving into Mousehole, what you see.
-              - If the clip is `Redruth town centre.mp4` → the line is about Redruth town centre specifically.
-              - If the clip is `st ives drone.mp4` → the line is about the aerial view of St Ives.
-              - If the clip is `a30 past camborne and redruth.mp4` → the line is about the A30 at that spot.
-            Do not write floating, abstract lines that could apply to any town. Every sentence anchors to
-            what the viewer is actually looking at. Use the clip_filename as a prompt for the line.
-            When you pick the clip_filename for each scene, choose the one that best matches the specific
-            beat you want to deliver, then write the line for that footage.
-
-            RANKINGS — when the topic is a "Top N" or "Ranked" video:
-            Structure the scenes as a countdown. Each ranked entry is ONE scene (or two — setup + verdict).
-            Start the spoken_line with the rank ("Number seven." / "At six." / "Number one — and of course it is").
-            Pick a clip that shows that specific ranked item (e.g. #4 Redruth → use a Redruth clip).
-            Open with a mock-grand introduction, close with the winner and a deflating verdict.
-
-            FEUDS / RIVALRIES — when the topic is "A vs B":
-            Alternate scenes between A and B. Use A-clips when describing A, B-clips when describing B.
-            Each scene is one jab from one side at the other.
-
-            INVESTIGATIONS / PROFILES — for single-subject videos:
-            Open with a mock-serious thesis, then spend the body of the video noticing specific absurd
-            details of the place. Every scene = one specific observation tied to one specific clip.
-
-            Be affectionate underneath — these are places the narrator actually loves, even as they are
-            quietly devastated by them. No exclamation marks — that would be undignified.
-            Do not name real private individuals. Do not mention seagulls.
-            Make the spoken lines sound natural read aloud by a posh, measured, deadpan narrator.
-            Each video must be suitable for a 120-second vertical video.
-        """).strip(),
-        "rules": textwrap.dedent("""
-            - ABSOLUTE RULE 1: every spoken_line must directly reference what is visible in that scene's clip. No floating lines.
-            - ABSOLUTE RULE 2: pick the clip_filename that best fits each beat, then write the line for THAT clip.
-            - for ranked/countdown topics, structure as a descending countdown with the winner last
-            - for feud/rivalry topics, alternate between the two sides with matched clips
-            - for profile topics, each scene = one specific observation tied to one specific clip
-            - no exclamation marks — the narrator never quite loses composure
-            - no swearing, no rude words, no seagull references
-            - open with a mock-grand statement that immediately deflates
-            - close with a verdict that is both affectionate and quietly devastating
-            - keep sentences clipped and precise; vary length but favour brevity
-            - specific beats generic every time: name the actual town, lane, drive, pub, roundabout
-        """).strip(),
-        "tone_values": "dry|deadpan|sarcastic|mock-serious|affectionate|specific",
-        "default_audio_instructions": "Received Pronunciation, posh and measured. Think David Attenborough narrating something mildly tragic. Clipped, precise, deadpan. Slight world-weariness throughout. Never excited, never rushed. Long pauses for effect. A gentle sigh implied behind every observation.",
-        "music_prompt": "mock-epic British chamber music, slightly pompous string quartet, dry and measured, gently deflating, no vocals",
-        "scene_duration": 8,
-        "max_output_tokens": 10000,
-    },
+    # west-cornwall-ranked now lives in modes/west-cornwall-ranked.yml
     "penzance-cheeky": {
         "system": textwrap.dedent("""
             You are writing short-form TikTok scripts about Penzance, Cornwall.
@@ -1841,6 +1783,29 @@ MODE_CONFIGS: dict[str, dict[str, str]] = {
         "spoken_line_guidance": "2-3 sentences — one savage observation, one affectionate qualifier, one punchline",
     },
 }
+
+# Load any YAML mode files from modes/ and merge them into MODE_CONFIGS.
+# YAML modes override inline modes of the same name, so you can gradually
+# migrate modes out of this file without breaking backwards compatibility.
+def _load_yaml_modes() -> None:
+    if not _YAML_AVAILABLE:
+        return
+    modes_dir = Path(__file__).parent / "modes"
+    if not modes_dir.is_dir():
+        return
+    for yml in sorted(modes_dir.glob("*.yml")) + sorted(modes_dir.glob("*.yaml")):
+        try:
+            data = yaml.safe_load(yml.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"[modes] Failed to parse {yml.name}: {exc}", file=sys.stderr)
+            continue
+        if not isinstance(data, dict):
+            continue
+        name = data.pop("name", yml.stem)
+        MODE_CONFIGS[name] = data
+
+
+_load_yaml_modes()
 
 VALID_MODES = list(MODE_CONFIGS.keys()) + ["simple-cut", "countdown", "veo-story"]
 
@@ -4479,6 +4444,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sadtalker-preprocess", default="full", choices=["full", "crop", "resize"], help="SadTalker preprocess mode: full=whole image, crop=face crop, resize=resize+face (default: full)")
     parser.add_argument("--sadtalker-enhancer", action="store_true", help="SadTalker: use GFPGAN face enhancer (better quality, slower)")
     parser.add_argument("--sadtalker-still", action="store_true", help="SadTalker: still mode — minimal head movement, mouth only")
+    parser.add_argument("--run-series", default="", help="Path to a series YAML file. Runs all videos defined in the file sequentially, skipping all other flags.")
     return parser.parse_args()
 
 
@@ -4488,8 +4454,146 @@ def require_binary(name: str) -> None:
         raise SystemExit(f"Required binary not found on PATH: {name}")
 
 
+def run_series(series_path: Path) -> int:
+    """Run a series of videos defined in a YAML file.
+
+    The YAML has a top-level `defaults` block (optional) with flags common to all
+    videos (mode, output_dir, target_duration, audio_speed, tts_voice,
+    audio_instructions, primary_clip_max_offset, clip_max_duration,
+    generate_music, music_volume, base_dir, etc.) and a `videos` list where each
+    entry has: slug, seed, display, primary, pool (list of clip paths),
+    music_prompt (optional), and any per-video overrides.
+
+    For each video we build a /tmp symlink pool that contains exactly the
+    primary + pool clips, then invoke this script as a subprocess with the right
+    flags. Subprocess call uses a list, so paths with spaces work without shell
+    quoting headaches — this is what kills the nested-docker --output-dir bug.
+    """
+    if not _YAML_AVAILABLE:
+        raise SystemExit("--run-series requires pyyaml. Add pyyaml to requirements.txt and rebuild the Docker image.")
+    if not series_path.is_file():
+        raise SystemExit(f"Series file not found: {series_path}")
+
+    data = yaml.safe_load(series_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("videos"), list):
+        raise SystemExit(f"Series file must be a mapping with a `videos` list: {series_path}")
+
+    defaults: dict[str, Any] = data.get("defaults") or {}
+    videos: list[dict[str, Any]] = data["videos"]
+    print(f"[series] Running {len(videos)} videos from {series_path.name}")
+
+    # Ensure output dir exists (the subprocess will re-create if needed, but doing
+    # it here gives an early clear failure on bad paths)
+    out_dir = defaults.get("output_dir")
+    if out_dir:
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+
+    failures: list[str] = []
+    for idx, video in enumerate(videos, start=1):
+        slug = video.get("slug") or f"video-{idx:02}"
+        print(f"\n{'=' * 50}\n[series] ({idx}/{len(videos)}) {slug} — {video.get('display', '')}\n{'=' * 50}")
+
+        # Build per-video symlink pool
+        pool_dir = Path(f"/tmp/pool_{slug}")
+        if pool_dir.exists():
+            for child in pool_dir.iterdir():
+                try:
+                    child.unlink()
+                except OSError:
+                    pass
+        else:
+            pool_dir.mkdir(parents=True, exist_ok=True)
+
+        primary_src = Path(video.get("primary", ""))
+        if not primary_src.is_file():
+            print(f"[series] ERROR: primary clip missing: {primary_src}", file=sys.stderr)
+            failures.append(slug)
+            continue
+        primary_link = pool_dir / primary_src.name
+        if not primary_link.exists():
+            os.symlink(primary_src, primary_link)
+
+        pool_items = video.get("pool") or []
+        for clip_path in pool_items:
+            src = Path(clip_path)
+            if not src.is_file():
+                print(f"[series] WARN: pool clip missing, skipping: {src}", file=sys.stderr)
+                continue
+            link = pool_dir / src.name
+            if not link.exists():
+                os.symlink(src, link)
+
+        # Merge defaults + per-video overrides
+        merged: dict[str, Any] = {**defaults, **{k: v for k, v in video.items() if k not in ("primary", "pool", "slug", "display")}}
+
+        # Build the CLI argv
+        argv: list[str] = [
+            sys.executable,
+            str(Path(__file__).resolve()),
+            "--town", slug,
+            "--town-display", video.get("display", slug),
+            "--count-per-town", "1",
+            "--primary-clip", str(primary_link),
+            "--background-dir", str(pool_dir),
+            "--render",
+        ]
+
+        # Map of series-yaml keys → CLI flag names. Anything not listed here is
+        # passed through as --<kebab-key> <value>. Booleans become flags.
+        flag_map = {
+            "mode": "--mode",
+            "base_dir": "--base-dir",
+            "output_dir": "--output-dir",
+            "target_duration": "--target-duration",
+            "audio_speed": "--audio-speed",
+            "tts_voice": "--tts-voice",
+            "tts_provider": "--tts-provider",
+            "audio_instructions": "--audio-instructions",
+            "music_prompt": "--music-prompt",
+            "music_volume": "--music-volume",
+            "primary_clip_max_offset": "--primary-clip-max-offset",
+            "clip_max_duration": "--clip-max-duration",
+            "seed": "--seed",
+            "text_provider": "--text-provider",
+            "claude_model": "--claude-model",
+        }
+        bool_flags = {
+            "generate_music": "--generate-music",
+            "music_only": "--music-only",
+            "generate_images": "--generate-images",
+            "generate_videos": "--generate-videos",
+            "landscape": "--landscape",
+            "long_form": "--long-form",
+            "keep_parts": "--keep-parts",
+        }
+
+        for key, cli in flag_map.items():
+            if key in merged and merged[key] not in (None, ""):
+                argv.extend([cli, str(merged[key])])
+        for key, cli in bool_flags.items():
+            if merged.get(key):
+                argv.append(cli)
+
+        print(f"[series] invoking: {' '.join(shlex.quote(a) for a in argv)}")
+        result = subprocess.run(argv)
+        if result.returncode != 0:
+            print(f"[series] FAIL: {slug} exited {result.returncode}", file=sys.stderr)
+            failures.append(slug)
+
+    print(f"\n[series] Done. {len(videos) - len(failures)}/{len(videos)} succeeded.")
+    if failures:
+        print(f"[series] Failed: {', '.join(failures)}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main() -> int:
     args = parse_args()
+
+    # Series runner short-circuits everything else
+    if args.run_series:
+        return run_series(Path(args.run_series))
+
     random.seed(args.seed)
 
     # Long-form mode: enable landscape and raise default target duration to 10 minutes

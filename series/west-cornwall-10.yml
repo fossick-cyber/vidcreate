@@ -1,0 +1,195 @@
+# West Cornwall 10 — hilarious 2-minute deadpan sarcastic videos about the
+# towns, places, and rankings of West Cornwall.
+#
+# Usage (from the host, Git Bash, repo root):
+#   MSYS_NO_PATHCONV=1 docker run --rm \
+#     -v "D:/video outs/auto/vidcreate:/opt/vidcreate" \
+#     -v "D:/video outs:/opt/raw_root:ro" \
+#     vidcreate:latest \
+#     --run-series /opt/vidcreate/series/west-cornwall-10.yml
+
+defaults:
+  mode: west-cornwall-ranked
+  base_dir: /opt/vidcreate
+  output_dir: /opt/vidcreate/output/west-cornwall
+  target_duration: 120
+  audio_speed: 1.0
+  tts_voice: fable
+  primary_clip_max_offset: 15
+  clip_max_duration: 10
+  generate_music: true
+  music_volume: 0.08
+  audio_instructions: |
+    Received Pronunciation. Posh, clipped, deadpan — David Attenborough
+    narrating a slow-motion disappointment. Measured pacing, long pauses for
+    effect. Never excited, never rushed, never amused on the surface. A faint
+    sigh implied behind every observation. Slight world-weariness throughout.
+    Sounds like someone who has been sent to West Cornwall to file a report
+    and is quietly coming undone by it.
+
+videos:
+  - slug: wc-towns-ranked-disappointment
+    seed: 801
+    display: "West Cornwall Towns Ranked By How Disappointed You Look On Arrival"
+    primary: /opt/raw_root/penzance sea front.mp4
+    pool:
+      - /opt/raw_root/camborne.mp4
+      - /opt/raw_root/camborne again.mp4
+      - /opt/raw_root/Redruth town centre.mp4
+      - /opt/raw_root/redruth suburbs.mp4
+      - /opt/raw_root/Hayle drive.mp4
+      - /opt/raw_root/hayle beach drone.mp4
+      - /opt/raw_root/st ives drone.mp4
+      - /opt/raw_root/sennen beach.mp4
+      - /opt/raw_root/mousehole drive.mp4
+      - /opt/raw_root/newlyn drive.mp4
+      - /opt/raw_root/penzance 2025 drive.mp4
+      - /opt/raw_root/Lamorna.mp4
+      - /opt/raw_root/St Just - driving through town - long.mp4
+    music_prompt: mock-epic orchestral strings, slightly pompous countdown music, dry and measured, no vocals
+
+  - slug: wc-place-names-made-up
+    seed: 802
+    display: "Cornish Place Names That Sound Entirely Made Up But Are Worryingly Real"
+    primary: /opt/raw_root/mousehole drive.mp4
+    pool:
+      - /opt/raw_root/crowlas.mp4
+      - /opt/raw_root/heamoor driving to parcel shop.mp4
+      - /opt/raw_root/Lamorna.mp4
+      - /opt/raw_root/lanner.mp4
+      - /opt/raw_root/lanner out.mp4
+      - /opt/raw_root/cockwells.mp4
+      - /opt/raw_root/mousehole driving full.mp4
+      - /opt/raw_root/mousehole driving range rover.mp4
+      - /opt/raw_root/gwithian surfing.mp4
+      - /opt/raw_root/st erth.mp4
+      - /opt/raw_root/st erth drive again.mp4
+      - /opt/raw_root/roseworthy dip.mp4
+    music_prompt: quirky pizzicato strings, playful chamber music, slightly absurd and light, no vocals
+
+  - slug: wc-driving-love-letter
+    seed: 803
+    display: "Driving Through West Cornwall: A Love Letter Written At 11mph"
+    primary: /opt/raw_root/penzance 2025 drive.mp4
+    pool:
+      - /opt/raw_root/a30 past camborne and redruth.mp4
+      - /opt/raw_root/drive up through pz 2025.mp4
+      - /opt/raw_root/drive newlyn to wherrytown 2025.mp4
+      - /opt/raw_root/Hayle drive.mp4
+      - /opt/raw_root/hayle bypass.mp4
+      - /opt/raw_root/long rock bypass.mp4
+      - /opt/raw_root/long rock.mp4
+      - /opt/raw_root/mousehole drive.mp4
+      - /opt/raw_root/pendeen drive.mp4
+      - /opt/raw_root/St Just - driving through town - long.mp4
+      - /opt/raw_root/St Just - driving into.mp4
+      - /opt/raw_root/driving up raggis into countryside.mp4
+      - /opt/raw_root/heamoor driving to parcel shop.mp4
+      - /opt/raw_root/cornish buses.mp4
+    music_prompt: slow cinematic road movie score, melancholy strings, measured tempo, like a documentary about rural decline, no vocals
+
+  - slug: wc-mousehole-investigation
+    seed: 804
+    display: "Mousehole: An Official Investigation Into A Place That Should Not Work"
+    primary: /opt/raw_root/mousehole drive.mp4
+    pool:
+      - /opt/raw_root/mousehole driving full.mp4
+      - /opt/raw_root/mousehole driving range rover.mp4
+      - /opt/raw_root/cargo ship in mounts bay with mousehole in background.mp4
+      - /opt/raw_root/drive newlyn to wherrytown 2025.mp4
+      - /opt/raw_root/Lamorna.mp4
+    music_prompt: deadpan comic mystery strings, slow walking bass, hint of Pink Panther but posher, no vocals
+
+  - slug: wc-st-just-remote-opinion
+    seed: 805
+    display: "St Just: Britain's Most Remote Opinion"
+    primary: /opt/raw_root/St Just - driving through town - long.mp4
+    pool:
+      - /opt/raw_root/st just 2025.mp4
+      - /opt/raw_root/St Just - drive to bosorne.mp4
+      - /opt/raw_root/St Just - driving into.mp4
+      - /opt/raw_root/priests cove cape cornwall.mp4
+      - /opt/raw_root/priests cove to cot valley.mp4
+      - /opt/raw_root/pendeen drive.mp4
+      - /opt/raw_root/brisoins to priest cove.mp4
+      - /opt/raw_root/cot valley drone valley to beach.mp4
+      - /opt/raw_root/climbing down to porth nanven beach.mp4
+      - /opt/raw_root/nanven stormy sea.mp4
+    music_prompt: windswept granite folk, lonely acoustic guitar, stormy and stoic, no vocals
+
+  - slug: wc-camborne-vs-redruth
+    seed: 806
+    display: "Camborne vs Redruth: The World's Most Passive-Aggressive Postcode War"
+    primary: /opt/raw_root/Redruth town centre.mp4
+    pool:
+      - /opt/raw_root/camborne.mp4
+      - /opt/raw_root/camborne again.mp4
+      - /opt/raw_root/redruth suburbs.mp4
+      - /opt/raw_root/redruth suburbs close hilll etc.mp4
+      - /opt/raw_root/a30 past camborne and redruth.mp4
+      - /opt/raw_root/lanner.mp4
+      - /opt/raw_root/lanner out.mp4
+      - /opt/raw_root/roseworthy dip.mp4
+    music_prompt: mock-heroic orchestral feud music, duelling strings, ridiculous gravitas, no vocals
+
+  - slug: wc-beaches-ranked-death
+    seed: 807
+    display: "Cornish Beaches Ranked By How Certain You Are You'll Die In Them"
+    primary: /opt/raw_root/sennen beach.mp4
+    pool:
+      - /opt/raw_root/hayle beach drone.mp4
+      - /opt/raw_root/carbis bay drone.mp4
+      - /opt/raw_root/climbing down to porth nanven beach.mp4
+      - /opt/raw_root/priests cove cape cornwall.mp4
+      - /opt/raw_root/gwithian surfing.mp4
+      - /opt/raw_root/nanven stormy sea.mp4
+      - /opt/raw_root/st ives surfing.mp4
+      - /opt/raw_root/battery rocks penzance.mp4
+      - /opt/raw_root/drone out to brisons.mp4
+      - /opt/raw_root/watching sunset at the brisons.mp4
+      - /opt/raw_root/the cornish coast path.mp4
+    music_prompt: tense ominous cinematic underscore, building dread, measured countdown pulse, slightly absurd, no vocals
+
+  - slug: wc-newlyn-badly-kept-secret
+    seed: 808
+    display: "Newlyn: Cornwall's Best-Kept Badly-Kept Secret"
+    primary: /opt/raw_root/newlyn harbour drone.mp4
+    pool:
+      - /opt/raw_root/newlyn drone.mp4
+      - /opt/raw_root/newlyn drive.mp4
+      - /opt/raw_root/newlyn boats in harbour drone.mp4
+      - /opt/raw_root/newlyn fishermans arms to green.mp4
+      - /opt/raw_root/newlyn light house and tide guage.mp4
+      - /opt/raw_root/Newlyn - boat leaving through the gaps.mp4
+      - /opt/raw_root/gigs coming into the beach newlyn.mp4
+      - /opt/raw_root/gig rowers into newlyn.mp4
+      - /opt/raw_root/gig rowers into newlyn 2.mp4
+      - /opt/raw_root/lifeboat in newlyn.mp4
+      - /opt/raw_root/trawler heading into newlyn.mp4
+      - /opt/raw_root/sailing into newltn.mp4
+      - /opt/raw_root/Adrian sailing into Newlyn.mp4
+      - /opt/raw_root/stroll along newlyn green.mp4
+    music_prompt: warm sea shanty instrumental, accordion and fiddle, gentle harbour sway, affectionate and slightly melancholic, no vocals
+
+  - slug: wc-hayle-vs-st-ives
+    seed: 809
+    display: "Hayle vs St Ives: The Five-Mile Class War"
+    primary: /opt/raw_root/st ives drone.mp4
+    pool:
+      - /opt/raw_root/hayle beach drone.mp4
+      - /opt/raw_root/Hayle drive.mp4
+      - /opt/raw_root/hayle bypass.mp4
+      - /opt/raw_root/st ives surfing.mp4
+      - /opt/raw_root/carbis bay drone.mp4
+    music_prompt: posh chamber quartet vs working class brass band, alternating comic tension, mock class war, no vocals
+
+  - slug: wc-st-ives-instagram-filter
+    seed: 810
+    display: "St Ives: Cornwall's Instagram Filter Came To Life"
+    primary: /opt/raw_root/st ives drone.mp4
+    pool:
+      - /opt/raw_root/st ives surfing.mp4
+      - /opt/raw_root/carbis bay drone.mp4
+      - /opt/raw_root/hayle bypass.mp4
+      - /opt/raw_root/gwithian surfing.mp4
+    music_prompt: sunny upbeat indie pop instrumental, bright acoustic, deliberately too cheerful, no vocals

@@ -133,6 +133,28 @@ Optional, only when those features are used:
 - **`--primary-clip-max-offset N`** randomizes the start point of a hero clip 0–N seconds, so multiple videos from one hero clip feel different.
 - **Whisper SRT chunks are ~4 words per line** for readable on-screen captions.
 
+## YAML modes and series (on `yaml-refactor` branch)
+
+This branch adds two additive features on top of the inline `MODE_CONFIGS`:
+
+1. **YAML mode files** — drop a `modes/<name>.yml` next to `vidcreate.py`. At import time, `_load_yaml_modes()` walks that directory and merges each file into `MODE_CONFIGS`. YAML fields map 1:1 onto the inline dict keys (`name`, `system`, `rules`, `tone_values`, `default_audio_instructions`, `music_prompt`, `scene_duration`, `max_output_tokens`, `all_scenes_image`, `image_prompt_suffix`). Existing inline modes keep working; YAML wins on name collision.
+2. **Series YAML + `--run-series`** — describe a whole series (shared defaults + per-video slug/primary/pool/seed/music) in one `series/<name>.yml` and invoke it via `python3 vidcreate.py --run-series /opt/vidcreate/series/<name>.yml`. The runner:
+   - Builds a per-video symlink pool in `/tmp/pool_<slug>/`
+   - Calls this same script as a subprocess per-video with a clean argv list (no shell quoting)
+   - Fixes the `--output-dir` bug seen with nested-docker bash scripts
+
+Example (from Git Bash on the host):
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm \
+  -v "D:/video outs/auto/vidcreate:/opt/vidcreate" \
+  -v "D:/video outs:/opt/raw_root:ro" \
+  vidcreate:latest \
+  --run-series /opt/vidcreate/series/west-cornwall-10.yml
+```
+
+The legacy `*_batch.sh` scripts still work; series files are the new preferred way and should replace them over time. Requires `pyyaml` (in `requirements.txt`) — image rebuild needed before first `--run-series` invocation.
+
 ## Common edit recipes
 
 - **New video series**: copy an existing `*_batch.sh` (e.g. `cornwall_20_batch.sh`), edit the slug list, music prompts, voice instructions.
