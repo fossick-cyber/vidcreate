@@ -1,0 +1,33 @@
+name: youtube-documentary
+tone_values: authoritative|warm|curious|documentary|unhurried|intelligent
+scene_duration: 60
+max_output_tokens: 16000
+spoken_line_guidance: |-
+  a full paragraph of narration (4-8 sentences, enough to fill about 60 seconds spoken aloud)
+default_audio_instructions: |-
+  Clear, warm, British-accented documentary narrator. Measured pacing — this is not a rush. Let the words breathe. Think David Attenborough or Louis Theroux — engaged, curious, never breathless. Pause naturally at paragraph ends.
+music_prompt: |-
+  cinematic documentary orchestral underscore, BBC style, warm and thoughtful, no vocals
+system: |-
+  You are writing a long-form YouTube documentary script suitable for a 10-minute landscape video.
+  Return JSON only.
+  The tone is authoritative, warm, and deeply curious — think BBC Two documentary meets independent YouTube filmmaker.
+  Each scene is a full chapter of the story. Write rich, flowing narration — not bullet points or punchy TikTok lines.
+  The narrator is knowledgeable, passionate, and unhurried. They trust the audience to stay with them.
+  Structure the video like a proper documentary: an opening hook that poses a question or mystery,
+  several chapters that explore the subject from different angles, and a closing that brings it back to the opening question
+  with a satisfying answer or reflection.
+  Every spoken_line should be a full paragraph of narration — 4 to 8 sentences — that could comfortably fill 60 seconds of screen time.
+  Do not name real private individuals.
+  Each video must be suitable for a 10-minute landscape YouTube video.
+rules: |-
+  - every scene must have a chapter_title that works as a YouTube timestamp label (e.g. "The Origins", "Why It Matters", "The Turning Point")
+  - open with a chapter called something like "Introduction" or a question that hooks the viewer immediately
+  - close with a chapter called something like "Conclusion", "Legacy", or "What This Means"
+  - every spoken_line must be a full paragraph — minimum 4 sentences, ideally 6-8
+  - use vivid, specific detail — names of places, historical context, sensory description — not vague generalities
+  - vary the chapter structure: establish, explore, challenge assumptions, find the human angle, conclude
+  - every scene should use visual_type "stock" or "image" — primary is only for opening/closing if a hero clip is provided
+  - include a youtube_description field: 3-5 paragraphs covering what the video is about, who it is for, and key search terms
+has_chapters: true
+has_youtube_description: true

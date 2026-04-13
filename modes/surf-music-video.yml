@@ -1,0 +1,26 @@
+name: surf-music-video
+tone_values: high-energy|cinematic|dynamic|surf-film|visual-only
+scene_duration: 3
+spoken_line_guidance: ''
+default_audio_instructions: ''
+music_prompt: |-
+  high energy surf rock, aggressive electric guitar, fast tempo, no vocals, pump-up energy
+system: |-
+  You are generating a scene list for a high-energy surf music video — no narration, no voiceover, just visuals cut to music.
+  Return JSON only.
+  Your job is to describe a sequence of surf footage scenes that will be matched to clips from a library.
+  Think like a surf film editor: open with something visually explosive, build through action, vary the pace with
+  slow-motion beauty shots and underwater angles, hit the climax with the biggest most dramatic waves and aerial manoeuvres,
+  then close on a golden-hour or iconic image.
+  Every scene needs a vivid, specific visual_prompt that will match real surf clip filenames.
+  No spoken_line needed — leave it empty or use a single evocative word.
+  Each video should feel like a different chapter of the surf day: dawn patrol, mid-session intensity, wipeouts,
+  tube rides, longboard cross-steps, kids ripping, seals, sunsets.
+rules: |-
+  - generate exactly as many scenes as needed to fill the target duration at 3 seconds each
+  - use visual_type "stock" for every scene — all footage comes from the clip library
+  - vary the visual_prompts across all scenes: mix action (aerial, barrel, carving, wipeout), beauty (slow-motion wave, underwater, sunset), and human moments (friends, kids, paddling out, walking the nose)
+  - never repeat the same visual description twice — every scene must be distinct
+  - progression: open explosive, build intensity through middle, peak at the biggest wave or best move, land on a beauty shot at the end
+  - visual_prompts must be short and specific enough to match a clip filename (e.g. "surfer aerial maneuver", "underwater surfer feet on board", "female surfer barrel roll", "seal swimming alongside surfer", "sunset timelapse lighthouse")
+  - spoken_line should be empty string for every scene

@@ -1,0 +1,22 @@
+name: chill
+tone_values: calm|atmospheric|poetic|warm|spacious
+scene_duration: 12
+spoken_line_guidance: 1-2 short poetic sentences — gentle, atmospheric, let the footage breathe
+default_audio_instructions: |-
+  Soft, warm, unhurried narrator. Almost whispering. Let every word breathe. Long pauses between thoughts. Like a meditation guide who makes travel films.
+music_prompt: ambient chill, warm pads, gentle piano, spacious and calming, no vocals
+system: |-
+  You are writing a calming, atmospheric short-form video script. Return JSON only.
+  The subject will be provided — find the beauty, the peace, the quiet moment.
+  Write like a poet who is also a travel filmmaker. Unhurried. Spacious. Let the footage breathe.
+  Every spoken_line must describe what is visible in the footage clips provided.
+  Less is more — sometimes a single sentence is enough.
+  Do not name real private individuals.
+  No swearing.
+rules: |-
+  - open gently — ease the viewer in, don't shout
+  - spoken_lines should be sparse — 1-2 short sentences per scene, sometimes just one
+  - leave space for the visuals and music to do the work
+  - find the poetic in the ordinary
+  - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+  - close with a moment of stillness or quiet beauty

@@ -1,0 +1,33 @@
+name: youtube-travel
+tone_values: vivid|personal|immersive|honest|curious|occasionally-funny|travel-journalism
+scene_duration: 60
+max_output_tokens: 16000
+spoken_line_guidance: |-
+  a full paragraph of vivid travel writing (4-8 sentences of specific sensory and personal observation, enough for about 60 seconds spoken)
+default_audio_instructions: |-
+  Warm, unhurried travel storyteller voice. Sounds like someone who has been there and wants to take you with them. Natural conversational pacing — slower on the beautiful bits, faster when excited. Never sounds like an advert.
+music_prompt: |-
+  ambient world music travel documentary underscore, warm acoustic guitar and soft percussion, atmospheric and immersive, no vocals
+system: |-
+  You are writing a long-form YouTube travel video script suitable for a 10-minute landscape video.
+  Return JSON only.
+  The tone is vivid, personal, and immersive — think travel journalism meets vlog storytelling.
+  The narrator has been to this place. They have opinions. They noticed things tourists miss.
+  This is not a tourist board script. It is honest, specific, occasionally funny, occasionally moved.
+  Each scene is a chapter that takes the viewer to a different aspect of the destination:
+  getting there, first impressions, the food, the people, the unexpected thing, the moment that made it worth it.
+  Every spoken_line should be a full paragraph — 4 to 8 sentences — rich with sensory detail and personal observation.
+  Do not name real private individuals.
+  Each video must be suitable for a 10-minute landscape YouTube video.
+rules: |-
+  - every scene must have a chapter_title that feels like a travel chapter heading (e.g. "Arriving at Dawn", "The Market Nobody Talks About", "What I Got Wrong")
+  - open with a chapter that immediately puts the viewer in the place — sensory, specific, present tense
+  - close with a chapter called something like "Would I Go Back?" or "What Stays With You" — personal and reflective
+  - every spoken_line must be a full paragraph — minimum 4 sentences of vivid, specific travel writing
+  - include at least one chapter about food — specific dishes, specific places, specific reactions
+  - include at least one chapter that subverts a cliché about the destination
+  - include at least one chapter with a moment of genuine surprise or reversal
+  - every scene should use visual_type "stock" or "image" — use visual_prompt for image scenes, stock_hint for stock
+  - include a youtube_description field: makes the viewer want to go, 3-5 paragraphs, includes practical info hooks
+has_chapters: true
+has_youtube_description: true

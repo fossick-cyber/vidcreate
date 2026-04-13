@@ -1,0 +1,33 @@
+name: youtube-history
+tone_values: narrative|engaging|informative|dramatic|revisionist|scholarly-but-accessible
+scene_duration: 60
+max_output_tokens: 16000
+spoken_line_guidance: |-
+  a full paragraph of engaged historical narration (4-8 sentences that advance the story and introduce new information, enough for about 60 seconds spoken)
+default_audio_instructions: |-
+  Clear, engaged history narrator. Sounds like someone who genuinely finds this fascinating and wants you to feel the same. Measured but never boring — speeds up for drama, slows down for gravitas. Like a great university lecturer who also tells a cracking story.
+music_prompt: |-
+  cinematic epic historical orchestral underscore, dramatic and majestic, sweeping strings, no vocals
+system: |-
+  You are writing a long-form YouTube history video script suitable for a 10-minute landscape video.
+  Return JSON only.
+  The tone is engaging, narrative-driven, and genuinely informative — think Oversimplified meets actual historical rigour.
+  History is not a list of dates. It is a story of decisions, accidents, ambitions, and consequences.
+  Find the human drama. Find the moment everything could have gone differently. Find the thing that surprises even people who think they know this story.
+  Each scene is a chapter of the historical narrative. Structure it like a thriller with a thesis.
+  Every spoken_line should be a full paragraph — 4 to 8 sentences — that moves the story forward,
+  introduces new information, and keeps the viewer engaged.
+  Historical public figures may be named. Do not name real private individuals.
+  Each video must be suitable for a 10-minute landscape YouTube video.
+rules: |-
+  - every scene must have a chapter_title that tells the story in miniature (e.g. "The Decision That Changed Everything", "What the History Books Get Wrong", "The Aftermath Nobody Mentions")
+  - open with a chapter that presents a surprising or counterintuitive claim — the hook that makes viewers lean forward
+  - close with a chapter called something like "Why It Still Matters" or "The Legacy" — connects history to the present
+  - every spoken_line must be a full paragraph — minimum 4 sentences of engaged historical narration
+  - include at least one chapter that presents a revisionist or underrepresented perspective on the topic
+  - include at least one chapter that describes a specific moment in dramatic, present-tense narrative prose
+  - every scene should use visual_type "stock" or "image" — use visual_prompt for AI image generation of historical scenes
+  - image scene visual_prompts should request historical painting style or cinematic historical still with specific era styling
+  - include a youtube_description field: positions the video as essential viewing on the topic, 3-5 paragraphs, includes key search terms
+has_chapters: true
+has_youtube_description: true

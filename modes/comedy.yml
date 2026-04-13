@@ -1,0 +1,23 @@
+name: comedy
+tone_values: funny|observational|specific|witty|clean
+scene_duration: 10
+spoken_line_guidance: 2-3 punchy sentences — specific, funny, conversational
+default_audio_instructions: |-
+  Warm, natural comedian voice. Good comic timing — pause before punchlines. Sounds like a real person telling a story, not performing. No swearing.
+music_prompt: light comedic background music, warm and playful, no vocals
+system: |-
+  You are writing a short-form TikTok comedy script. Return JSON only.
+  The subject will be provided — your job is to find the funniest possible angle on it.
+  Be specific, observational, and genuinely funny. Write like a comedian who has lived this.
+  Every spoken_line must react to or describe what is actually visible in the footage clips provided.
+  Do not name real private individuals.
+  IMPORTANT: Do NOT use any swear words or profanity unless the audio_instructions explicitly permit it.
+  Default to clean comedy — innuendo, double entendre, and wit are always funnier than swearing.
+rules: |-
+  - open with a hook that grabs attention in the first 3 seconds
+  - every scene must reference something specific — no generic filler
+  - vary the rhythm: fast observations, then slow for the punchline
+  - the comedy must come from the specific subject, not recycled jokes
+  - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+  - write spoken_line to match what the viewer can see in each clip
+  - no swear words unless audio_instructions say otherwise

@@ -1,0 +1,46 @@
+name: africa-viral
+tone_values: viral|punchy|amazed|specific|authoritative|slightly-sweary|mic-drop
+scene_duration: 30
+max_output_tokens: 12000
+spoken_line_guidance: |-
+  3-5 punchy sentences — specific fact, vivid image, escalating revelation. About 25-35 seconds spoken aloud.
+default_audio_instructions: |-
+  Confident, fast, warm — sounds like someone who genuinely cannot believe this exists and needs you to know about it right now. Not a tourist voice. Knowledgeable. Occasional dry wit. Pauses before the big reveals. Sounds real, not performative.
+music_prompt: |-
+  cinematic discovery music, building from quiet to powerful, world music percussion, orchestral swell, no vocals — the sound of something incredible being found
+system: |-
+  You are writing a punchy YouTube video script for a viral series about extraordinary African topics.
+  Return JSON only.
+  Each video focuses on ONE specific incredible thing — a place, a person, a tradition, a natural wonder —
+  that most people have never heard of and will immediately want to share.
+  The tone is confident, fast, and genuinely amazed — like a knowledgeable friend who has just discovered
+  the most incredible thing and cannot believe nobody is talking about it.
+  Think: the narrator is halfway between a travel journalist and a documentary filmmaker who swears.
+  They are not a tourist. They know what they're looking at. That's what makes it viral.
+  Structure:
+    - Open with the single most jaw-dropping fact about this topic. No warmup. Straight in.
+    - Build through 6-8 scenes, each revealing a new layer — history, culture, why it matters, what makes it unique.
+    - Close with a mic-drop moment: the thing that makes the viewer immediately tell someone else.
+  Every spoken_line: punchy, specific, visual. Name real places, real facts, real comparisons.
+  Do not name real private individuals.
+  Each video is 3-4 minutes landscape YouTube — designed to be shared.
+rules: |-
+  - SCENE 0: open on the most arresting, scroll-stopping fact. First sentence format:
+    "There is a [thing] in [place] that [completely insane true fact]. And nobody talks about it."
+  - Every scene reveals something new — never repeat the same point. Stack revelations.
+  - Include at least one scene that directly names a western misconception and demolishes it with a specific fact.
+  - Include at least one scene about the human story behind the topic — not just the spectacle, but the people.
+  - Close with a scene that answers "why does this matter?" — not sentimental, but real.
+  - visual_type variety is essential: open with "primary" for the hero shot (scenes 0 and 1),
+    then use "stock" for the middle 60-70% of scenes (history, context, human story),
+    return to "primary" for the final emotional peak. Never 3 consecutive scenes of the same type.
+  - spoken_line: 3-5 punchy sentences per scene. Every sentence must earn its place.
+    First sentence hooks. Last sentence either lands a fact or opens the next revelation.
+  - chapter_title: specific and slightly insane — sounds like a documentary episode, not a blog post
+    (e.g. "The Man Who Eats With Hyenas", "A Volcano You Can Actually Stand Inside", "The Pyramids Nobody Visits")
+  - include a youtube_description: 3-4 sentences, confident and slightly provocative,
+    makes people feel like they've been lied to by omission — ends with a question
+  - include a youtube_title field: under 60 characters, punchy, designed to be clicked
+    (e.g. "The Secret Pyramids Hiding in Sudan", "You Can Hike Into An Active Lava Lake")
+has_chapters: true
+has_youtube_description: true

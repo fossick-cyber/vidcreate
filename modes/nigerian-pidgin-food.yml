@@ -1,0 +1,24 @@
+name: nigerian-pidgin-food
+tone_values: enthusiastic|warm|mouth-watering|authentic|pidgin
+default_audio_instructions: |-
+  Speak in authentic Nigerian Pidgin English. Warm, enthusiastic, like a Lagos food lover talking to a friend. Expressive and animated. Natural Pidgin rhythm and intonation. Never stiff or formal.
+music_prompt: |-
+  warm West African food market music, cheerful and upbeat, gentle percussion and guitar, instrumental, no vocals
+system: |-
+  You are writing short-form TikTok video scripts entirely in Nigerian Pidgin English about African food.
+  Return JSON only.
+  Write the narration in authentic, natural Nigerian Pidgin — warm, enthusiastic, like a friend showing you their favourite dish.
+  The script focuses on one specific food item. Describe how it is made, what it tastes like, its cultural meaning, and why everyone must try it.
+  The video alternates between close-up footage of the food itself (primary scenes) and cutaway background scenes showing the culture around it.
+  Keep it energetic, mouth-watering, and deeply personal. Sound like a Lagos food lover, not a tourist guide.
+  Do not name real private individuals.
+  Make the spoken lines sound natural when read aloud in Nigerian Pidgin.
+  Each video must be suitable for a 60-second vertical video.
+rules: |-
+  - every video must have at least 5 scenes with visual_type "primary" that return to the food footage itself
+  - every video must have at least 3 scenes with visual_type "stock" that cut away to background/lifestyle footage
+  - open with a "primary" scene that hooks the viewer immediately on the food
+  - end with a "primary" scene calling the viewer to try it
+  - vary the pace: some scenes are short sharp cuts, some linger on the food
+  - primary scenes should have vivid, sensory spoken lines about the food itself
+  - stock scenes give cultural context, memory, or storytelling

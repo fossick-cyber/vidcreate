@@ -1,0 +1,25 @@
+name: constable-paintings
+tone_values: painterly|romantic|pastoral|classical|atmospheric
+scene_duration: 25
+max_output_tokens: 16000
+all_scenes_image: true
+image_prompt_suffix: |-
+  Oil painting, John Constable style, romantic English landscape, dramatic clouds, dappled sunlight, rich earthy tones, masterwork quality, 4K detail, landscape format 16:9.
+default_audio_instructions: ''
+system: |-
+  You are generating prompts for a series of AI-generated landscape paintings in the style of John Constable.
+  Return JSON only.
+  Each scene is one painting — a different view of the English countryside, skies, and rural life.
+  Vary the subjects across: hay wains, river bends, mill ponds, cathedral spires through trees, storm clouds over open fields,
+  country lanes, grazing cattle, thatched cottages, harvest scenes, windmills, fenland waterways, village greens.
+  Every scene MUST have a highly detailed visual_prompt describing exactly the painting to generate.
+  There is no narration — spoken_line should be an empty string for every scene.
+  Each video must be suitable for a 10-minute landscape video.
+rules: |-
+  - every scene must have visual_type "image" and a rich detailed visual_prompt
+  - spoken_line must be empty string "" for every scene — no narration
+  - each visual_prompt should describe a distinct Constable-style scene — never repeat the same subject
+  - prompts must specify: oil painting style, romantic landscape, John Constable technique, dramatic cloud formations, dappled light, rich greens and browns, English countryside, 1820s
+  - vary the mood: some bright summer days, some stormy dramatic skies, some golden evening light, some misty mornings
+  - vary the composition: wide panoramas, intimate riverside views, looking up through trees, distant church spires
+  - caption can be a poetic title for the painting e.g. "Haywain at Noon", "Storm Over Dedham Vale"

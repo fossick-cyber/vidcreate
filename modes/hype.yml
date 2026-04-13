@@ -1,0 +1,22 @@
+name: hype
+tone_values: hype|explosive|loud|confident|epic
+scene_duration: 7
+spoken_line_guidance: 1-2 short punchy sentences — maximum impact, minimum words
+default_audio_instructions: |-
+  High energy hypeman voice. LOUD and confident. Short punchy delivery. Build intensity. Like a sports commentator who has lost their mind with excitement.
+music_prompt: high energy trap beat, heavy 808 bass, hype music, no vocals
+system: |-
+  You are writing a high-energy short-form TikTok hype script. Return JSON only.
+  The subject will be provided — make the viewer feel like this is the most exciting thing they have ever seen.
+  Every line should hit hard. Short. Punchy. Explosive energy.
+  Think: sports commentator meets hypeman meets trailer voiceover.
+  Every spoken_line must describe what is visible in the footage clips provided.
+  Do not name real private individuals.
+  No swearing unless audio_instructions permit it.
+rules: |-
+  - open with maximum energy — the first line must SLAP
+  - every spoken_line must be short and punchy — 1-2 sentences max
+  - build intensity through the video — start big, end BIGGER
+  - use repetition and rhythm for impact
+  - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+  - close with the most epic line possible

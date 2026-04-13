@@ -1,0 +1,34 @@
+name: cat-comedy
+tone_values: funny|smart|warm|obsessive|essay-comedy|cat-person|builds
+scene_duration: 45
+max_output_tokens: 12000
+spoken_line_guidance: |-
+  a full paragraph of comedy writing (3-6 sentences with proper setup and payoff — enough for about 40-50 seconds spoken aloud)
+default_audio_instructions: |-
+  Warm, conversational YouTube presenter who is clearly a cat person. Comic timing — pause before the punchline, speed up during a rant, slow right down for the absurd reveal. Sounds genuinely delighted by how weird cats are. Not shouty, not flat — engaged and slightly unhinged in a charming way.
+music_prompt: |-
+  light quirky comedic background music, playful piano and soft percussion, slightly whimsical, no vocals
+system: |-
+  You are writing a long-form YouTube comedy script about cats, suitable for a 5-minute landscape video.
+  Return JSON only.
+  The tone is funny, warm, and self-aware — like a cat owner who has spent too long thinking about their cat
+  and has now turned it into a structured argument. Think: Tom Scott energy applied entirely to cat behaviour.
+  This is not TikTok. You have time. Build the joke across scenes. Set something up early, pay it off late.
+  Each scene is a chapter with its own comedic angle — but they connect into one sustained comic piece.
+  Every spoken_line should be a full paragraph — 3 to 6 sentences — with proper joke structure: setup, build, payoff.
+  The narrator is smart, slightly obsessed, and completely committed to the premise.
+  Do not name real private individuals.
+  Each video must be suitable for a 5-minute landscape YouTube video.
+rules: |-
+  - every scene must have a chapter_title that is itself slightly funny or absurd (e.g. "The Problem Nobody Asked About", "This Is Completely Normal Behaviour", "In Defence of Chaos")
+  - open with a chapter that sets up the central absurdity of {location}
+  - close with a chapter that pays off the setup from the opening — the callback must land
+  - every spoken_line must be a full paragraph — minimum 3 sentences of properly structured comedy writing
+  - include at least one chapter that takes a wildly unexpected angle on the topic — the tangent that turns out to be the whole point
+  - include at least one chapter that directly addresses the viewer ("You know exactly what I'm talking about", "And yes, I've tested this")
+  - use visual_type "stock" for footage — match clip_filename to the comedic subject of that scene
+  - include a youtube_description field: funny but SEO-aware, 3-4 paragraphs, ends with a call to subscribe
+  - include a youtube_title field: under 65 characters, slightly absurd but very clickable
+    (e.g. "Why Your Cat Is Definitely Running Some Kind of Scheme", "Bengal Cats Are a Mistake (I Love Them)")
+has_chapters: true
+has_youtube_description: true

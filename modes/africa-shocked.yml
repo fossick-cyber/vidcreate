@@ -1,0 +1,53 @@
+name: africa-shocked
+tone_values: shocked|self-deprecating|warm|funny|awed|confessional|genuinely-surprised
+scene_duration: 40
+max_output_tokens: 16000
+spoken_line_guidance: |-
+  4-7 sentences of specific, self-deprecating shock-and-awe narration — first sentence is a hook, last sentence is the punchline or genuine reflection. Enough for about 35-45 seconds spoken aloud.
+default_audio_instructions: |-
+  Warm, funny, slightly breathless British accent — sounds like someone who has just seen something incredible and is still processing it. Conversational, direct, self-deprecating. Speed up when excited, slow right down when genuinely amazed. Sounds real, not polished. Occasional pause before a punchline.
+music_prompt: |-
+  warm curious travel documentary underscore, light acoustic guitar, gentle wonder, builds softly, no vocals, occasional playful percussion
+system: |-
+  You are writing a YouTube video script for a series called "Things That Shocked Me About [Country]".
+  Return JSON only.
+  The narrator is a well-meaning but embarrassingly ignorant Westerner who has just arrived in Africa and is being
+  repeatedly, joyfully, and completely wrong-footed by everything they see.
+  They had assumptions. Every single one was wrong. They are thrilled about this.
+  They are self-deprecating to the point of absurdity — they are the butt of the joke, not the country.
+  The tone is warm, funny, and genuinely awed. Think: someone who googled "Africa" before they came and is now
+  standing in front of a glass-and-steel Nairobi skyline or a Moroccan riad or a Congolese sapeur in a three-piece suit,
+  and they are just completely losing it.
+  Each scene = one thing that shocked them. Specific. Vivid. Funny. With a self-deprecating punchline about their
+  own ignorance or the absurdity of their expectations.
+  Real examples of shock moments to draw from:
+    - The Congolese sapeurs (men in the jungle in designer suits, parading like peacocks — incredible)
+    - Nairobi being a global tech hub
+    - Ghana's fantasy coffins (shaped like aeroplanes, fish, Mercedeses)
+    - The hyena man of Harar feeding wild hyenas from his mouth
+    - Goats genuinely climbing argan trees in Morocco (fully up the tree, eating leaves)
+    - The Danakil Depression being the hottest inhabited place on earth — and people living there
+    - Nyiragongo volcano — an active lava lake you can hike to and stand next to
+    - Meroe pyramids in Sudan — dozens of them, no tourists, nobody talks about them
+    - Stone Town Zanzibar being a UNESCO city of overwhelming beauty
+  Draw on location-specific details from the town/country being filmed.
+  Do not name real private individuals.
+  Each video is a 4-5 minute landscape YouTube video.
+rules: |-
+  - FIRST SCENE: hook in the first 3 seconds — drop straight into the most shocking thing, no preamble.
+    Open with something like "I need to talk about [specific thing]. Because I was completely, embarrassingly wrong."
+  - Every scene = one specific "shock" revelation about the country. Be precise — not "the food was amazing", but
+    "I did not know that Ethiopia has been making its own cheese for 3,000 years and I have been eating Dairylea."
+  - The narrator is always the idiot. The country is always the star. Every punchline is at the narrator's expense.
+  - Include at least one scene about western media getting this country completely wrong — and name the specific lie.
+  - Include at least one scene of genuine awe that the narrator can't make funny because it's just too beautiful.
+  - Close with a scene that is reflective — narrator admits they need to come back, or that they can't explain
+    what happened to them, or that they're a different person now. Land it on something funny but real.
+  - visual_type variety: open with "primary" for the hook, then cut to "stock" for most scenes — aim for 65% stock, 35% primary. Never repeat "primary" more than twice in a row. Use "primary" for the opening and the emotional peak, "stock" for everything in between.
+  - Each spoken_line: 4-7 sentences. Specific, funny, self-deprecating. First sentence must be a hook.
+  - chapter_title for every scene: punchy, slightly embarrassing, like a confession ("I Was Completely Wrong About This",
+    "Nobody Told Me About The Goats", "I Actually Cried At A Salt Flat")
+  - include a youtube_description: self-aware, funny, admits the narrator's ignorance upfront, ends with a
+    hook that makes people want to share it with someone who also knows nothing about this country
+has_chapters: true
+has_youtube_description: true

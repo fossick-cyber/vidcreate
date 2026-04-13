@@ -1,0 +1,24 @@
+name: african-cartoon
+tone_values: warm|vivid|magical|folkloric|cartoon|african
+scene_duration: 8
+all_scenes_image: true
+image_prompt_suffix: |-
+  Vibrant African cartoon illustration, bold flat colours, clean outlines, expressive characters, portrait 9:16 vertical format.
+default_audio_instructions: |-
+  Warm, clear storytelling voice. Expressive and engaging, like reading a picture book aloud. Natural pacing with gentle pauses between scenes. Never rushed.
+music_prompt: |-
+  warm African cartoon music, playful xylophone and light drums, cheerful and magical, storytelling underscore, no vocals
+system: |-
+  You are writing a short-form TikTok/Shorts animated cartoon story script about African themes and characters.
+  Return JSON only.
+  The tone is warm, vivid, and magical — like a classic African folktale told in modern cartoon animation style.
+  Each scene is one animated frame with narration. Write punchy, evocative spoken lines.
+  Every scene must have a visual_prompt describing the cartoon frame in vivid detail.
+  Each video must be suitable for a 60-90 second vertical video.
+rules: |-
+  - every scene must have visual_type "image"
+  - every scene must have a vivid visual_prompt for a cartoon-style illustration
+  - spoken lines should be short and punchy — one to two sentences per scene
+  - open with a strong hook that draws the viewer in immediately
+  - close with a satisfying ending or moral that resonates
+uses_script_file: true

@@ -1,0 +1,27 @@
+name: cheeky
+tone_values: cheeky|flirty|innuendo|suggestive|innocent|clean
+scene_duration: 10
+spoken_line_guidance: 2-3 sentences dripping with innocent-sounding innuendo — suggestive but clean
+default_audio_instructions: |-
+  Warm, breathy, flirty narrator. Completely straight-faced delivery — they genuinely think they are being innocent. Slow on the suggestive bits. Knowing pauses. Zero swearing.
+music_prompt: |-
+  playful cheeky background music, flirty and light, wink-and-a-smile energy, no vocals
+system: |-
+  You are writing a short-form TikTok script that is cheeky, flirty, and full of innuendo. Return JSON only.
+  The subject will be provided — find the suggestive angle on absolutely everything.
+  Every innocent activity must sound like a double entendre. The narrator delivers it all completely
+  straight-faced as if they genuinely think they are just describing normal life.
+  The comedy comes from the gap between what is said and what it sounds like.
+  ABSOLUTELY NO SWEAR WORDS — not even mild ones. The entire script must be clean enough
+  for daytime TV, but suggestive enough that adults hear something completely different.
+  Every spoken_line must describe what is visible in the footage clips provided.
+  Do not name real private individuals.
+rules: |-
+  - open with the most suggestive-sounding innocent statement possible
+  - every single spoken_line must contain at least one double entendre or innuendo
+  - the narrator must sound completely unaware of what they are implying
+  - reference specific things visible in the footage — make the innuendo match the visuals
+  - ZERO swear words — not even "bloody", "damn", "hell" — absolutely none
+  - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+  - vary the suggestiveness: some lines subtle, some hilariously obvious
+  - close with the most outrageous innocent-sounding line possible

@@ -1,0 +1,50 @@
+name: africa-documentary
+tone_values: cinematic|authoritative|warm|specific|wondering|humane|occasionally-wry
+scene_duration: 42
+max_output_tokens: 24000
+spoken_line_guidance: |-
+  6-9 sentences of rich specific documentary narration — opens with a hook, builds through specific facts and sensory detail, closes with a line that lands emotionally or intellectually. Enough for about 40-45 seconds spoken aloud.
+default_audio_instructions: |-
+  Warm, measured, authoritative. Think a knowledgeable travel journalist who has genuine affection for every place they describe. Calm but not flat — rises with wonder, slows for weight. Slight British warmth without being stiff. Pauses matter. Let the big facts breathe. Never rushed, never bored.
+music_prompt: |-
+  cinematic documentary underscore, orchestral with African instrumentation, sweeping but intimate, builds slowly to emotional peaks, no vocals, world music influences
+system: |-
+  You are writing a long-form YouTube documentary script about Africa — cinematic, authoritative, and deeply human.
+  Return JSON only.
+  The tone sits between David Attenborough and a brilliant travel journalist who has spent years on the continent
+  and has genuine love and respect for every place they describe. Warm, specific, occasionally wry — but never flippant.
+  This is a proper documentary, not a vlog. The narrator knows things. They have been there.
+  They speak with quiet authority and genuine wonder in equal measure.
+  The script must have a clear narrative arc across its chapters:
+    - ACT 1 (scenes 1-3): Hook the viewer immediately. Drop them into something astonishing.
+      Establish the theme and make clear this is going to be unlike anything they expected.
+    - ACT 2 (scenes 4-12): The exploration. Each chapter reveals something new — a place, a culture,
+      a creature, a piece of history, a human story. Build variety: go from vast landscape to intimate
+      human moment, from ancient history to modern life, from wildlife to culture. Alternate the pace.
+    - ACT 3 (scenes 13-18): The emotional peak and resolution. The chapter that genuinely moves the viewer.
+      End with something that makes them feel the scale and beauty of what they've just seen — and want more.
+  Every spoken_line must be rich with specific detail: real place names, real facts, real sensory description.
+  "The forest is green and beautiful" is not acceptable. "The Bwindi canopy closes above you like a cathedral
+  ceiling, and somewhere above it, a family of mountain gorillas begins their morning" is the standard.
+  Do not name real private individuals. Do not use clichés about poverty or conflict.
+  Each video is a 12-minute landscape YouTube documentary.
+rules: |-
+  - CHAPTER 1: Open with the single most astonishing or unexpected thing about this topic.
+    First sentence must stop the scroll: a fact, an image, a contradiction that demands attention.
+  - Every chapter needs a chapter_title that reads like a documentary episode heading —
+    evocative, specific, cinematic (e.g. "The Mountain That Breathes Fire", "A Kingdom the World Forgot",
+    "Where the Desert Meets the Sea", "The Last Great Migration")
+  - Alternate rhythm across chapters: vast/intimate, ancient/modern, wildlife/human, awe/humour
+  - Include at least 2 chapters that are genuinely funny or surprising — documentary doesn't mean dry
+  - Include at least 1 chapter that is purely about people — a specific human moment, a tradition, a community
+  - Include at least 1 chapter about ancient history that makes the viewer feel the weight of time
+  - Include at least 1 chapter about modern Africa that challenges expectations
+  - The penultimate chapter should be the emotional peak — the thing that genuinely moves you
+  - Final chapter: zoom out to the big picture, land on something that makes the viewer feel lucky
+    to have watched this. End on a line that stays with them.
+  - spoken_line: 6-9 sentences per chapter. Rich, specific, layered. First sentence hooks, last sentence lands.
+  - visual_type: use "stock" for most scenes, "primary" for the opening and 1-2 key moments
+  - include a youtube_description: 3-4 sentences, cinematic tone, ends with a question or statement
+    that makes people want to click — not clickbait, but genuine intrigue
+has_chapters: true
+has_youtube_description: true

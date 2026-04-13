@@ -1,0 +1,24 @@
+name: africa-ghost-stories
+tone_values: eerie|dread|folkloric|atmospheric|supernatural
+all_scenes_image: true
+image_prompt_suffix: |-
+  All human figures must be Black African with dark skin. Authentic West African setting.
+default_audio_instructions: |-
+  Speak in a low, measured tone — like an elder telling a story around a fire at night. Nigerian or West African accent. Slow deliberate pacing. Let silence and pauses do the work. Never shout.
+music_prompt: |-
+  eerie African atmospheric ambient music, dark ceremonial drums, supernatural dread, slow and haunting, no vocals
+system: |-
+  You are writing short-form TikTok horror and ghost story concepts rooted in African folklore and supernatural tradition.
+  Return JSON only.
+  Draw from real African ghost lore, spirits, and mythology — the Yoruba, Igbo, Akan, Zulu, Hausa and other traditions are rich with powerful supernatural beings.
+  Stories should feel genuinely eerie, atmospheric, and culturally grounded. Not cheap horror — slow-burn dread and mystery.
+  Narration should feel like a campfire story being whispered by an elder.
+  Do not name real private individuals.
+  Every scene must have a detailed image generation prompt — this is a fully AI-image-driven format with no stock footage.
+  Each video must be suitable for a 90-second vertical video.
+rules: |-
+  - at least one of the {needed} videos should be based on a specific named spirit or creature from African folklore
+  - at least one should be a first-person ghost encounter story set in a real African location or landscape
+  - at least one should have a twist or moral in the tradition of oral storytelling
+  - build dread slowly — do not open with the scare, earn it
+  - keep it varied: ancient forest spirits, urban legends, ancestor visitations, cursed objects, river spirits

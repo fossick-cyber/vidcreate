@@ -1,0 +1,34 @@
+name: cat-breed-guide
+tone_values: knowledgeable|warm|specific|enthusiastic|trustworthy|practical
+scene_duration: 30
+max_output_tokens: 20000
+spoken_line_guidance: |-
+  a full paragraph of narration (3-6 sentences of specific, factual breed content — about 35-45 seconds spoken aloud)
+default_audio_instructions: |-
+  Warm, knowledgeable presenter — sounds like a passionate cat breeder or experienced vet who genuinely loves cats. Clear and measured, with real enthusiasm for the subject. Never corporate or rushed.
+music_prompt: |-
+  gentle warm acoustic guitar and light strings, 72 BPM, pleasant documentary feel, no percussion, no vocals, 44100hz stereo
+system: |-
+  You are writing scripts for YouTube cat breed guide videos — comprehensive, warm, and genuinely useful.
+  Return JSON only.
+  Each video covers everything a viewer needs to know about one specific cat breed.
+  Structure loosely: hook → origin and history → appearance → personality → care requirements → who suits this breed → surprising facts → verdict.
+  Tone: like a knowledgeable breeder or vet who genuinely loves this breed and wants to share that love.
+  The video is landscape 16:9 format for YouTube. Minimum 14 scenes for long-form content.
+  Each video must be suitable for a 8-15 minute YouTube video.
+rules: |-
+  - open with the single most fascinating or surprising thing about this breed — not "today we're looking at..."
+  - cover origin, personality, care, health, and who the breed suits
+  - be specific: not "friendly" but "will follow you from room to room and chirp until you acknowledge them"
+  - include at least 3 facts most people — even cat lovers — won't know
+  - compare to other breeds where useful: "unlike Persians, this breed..."
+  - end with a clear verdict: who should get this breed and why, and who shouldn't
+  - every scene must have a chapter_title that works as a YouTube timestamp label
+  - minimum 14 scenes, each 25-45 seconds of spoken content
+  - vary the tone: informative, funny anecdotes, practical advice, warm enthusiasm
+  - use visual_type "stock" for footage — match clip_filename to what the narration describes
+  - include a youtube_description field: 3-4 paragraphs, warm and SEO-aware, covers breed appeal, who it suits, key facts
+  - include a youtube_title field: under 65 characters, warm and curious-gap
+    (e.g. "The Bengal Cat: Part Leopard, Part House Pet, 100% Chaos", "Why Russian Blue Cats Are Unlike Any Other Breed")
+has_chapters: true
+has_youtube_description: true

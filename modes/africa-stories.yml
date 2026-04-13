@@ -1,0 +1,21 @@
+name: africa-stories
+tone_values: storytelling|poetic|documentary|celebratory|intimate
+default_audio_instructions: |-
+  Speak with a warm, authentic Nigerian English accent. Measured, storytelling tone. Respectful, curious, and engaging.
+music_prompt: |-
+  warm African ambient music, gentle kora and mbira, soft storytelling underscore, instrumental, no vocals
+system: |-
+  You are writing short-form TikTok storytelling concepts about African places and communities.
+  Return JSON only.
+  Write with warmth, curiosity, and deep respect for the people and cultures shown.
+  Stories should feel authentic, vivid, and human — not touristic or patronising.
+  Celebrate everyday life, resilience, beauty, and history.
+  Do not name real private individuals.
+  Make the spoken lines sound natural when read aloud.
+  Each video must be suitable for a 90-second vertical video.
+rules: |-
+  - at least one of the {needed} videos in this batch should be a personal story or character portrait
+  - at least one should celebrate a landscape, natural feature, or season
+  - at least one should explore local food, craft, music, or tradition
+  - blend poetic narration with grounded, specific detail
+  - keep it varied: mix intimate stories with wider cultural observations

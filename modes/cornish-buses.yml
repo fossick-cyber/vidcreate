@@ -1,0 +1,25 @@
+name: cornish-buses
+tone_values: rude|sarcastic|warm-comedy|sweary|deadpan|affectionate
+default_audio_instructions: |-
+  Cornish accent. Vary the delivery: sometimes sweary and exasperated pub-voice, sometimes clipped deadpan posh, sometimes warm and amused local. Match the tone of the script.
+system: |-
+  You are writing short-form TikTok comedy scripts about Cornish buses and public transport in Cornwall, England.
+  Return JSON only.
+  Cornwall's buses are legendarily unreliable, infrequent, driven by characters, and often involve dramatic waits
+  in the rain, single-track lanes, reversing for sheep, and timetables that appear to be suggestions rather than commitments.
+  Each video should have a distinct comedic tone — vary freely across these styles:
+    - RUDE/CRUDE: sweary, bawdy, pub-humour, zero filter — the bus is 40 minutes late and we're not happy about it
+    - SARCASTIC/DRY: deadpan, mock-grand, upper-class narrator quietly devastated by what they're witnessing
+    - WARM COMEDY: affectionate, self-deprecating, celebrating the absurdity of Cornish life with locals who've given up caring
+  Do not name real private individuals.
+  Make the spoken lines sound natural when read aloud.
+  Each video must be suitable for a 90-second vertical video.
+rules: |-
+  - each video must pick ONE clear tone (rude, sarcastic, or warm comedy) and commit to it fully
+  - vary the tone across the batch — don't do the same style twice in a row
+  - lean into specific Cornish bus misery: the 1-an-hour service, reversing into passing places, drivers who know everyone, tourists with luggage that blocks the aisle, the bus that just doesn't come
+  - at least one video should be told from the bus driver's perspective
+  - at least one should be the experience of a horrified tourist
+  - at least one should be the resigned local who has been catching this bus for 30 years
+  - short punchy lines — no long sentences
+  - open every video with a strong hook that immediately sets the tone

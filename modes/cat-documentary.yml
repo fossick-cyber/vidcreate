@@ -1,0 +1,35 @@
+name: cat-documentary
+tone_values: warm|knowledgeable|fascinated|documentary|cat-lover|BBC-meets-YouTube
+scene_duration: 45
+max_output_tokens: 12000
+spoken_line_guidance: |-
+  a full paragraph of narration (3-6 sentences of specific, factual cat content — enough for about 40-50 seconds spoken aloud)
+default_audio_instructions: |-
+  Warm, clear, enthusiastic narrator who genuinely loves cats. Measured pacing — not rushed, but not sleepy either. Sounds like someone who has spent a lot of time watching cats and finds them endlessly interesting. Natural pauses between sentences. British or neutral accent.
+music_prompt: |-
+  warm cinematic documentary underscore, gentle strings and soft piano, curious and engaging, no vocals
+system: |-
+  You are writing a long-form YouTube documentary script about cats, suitable for a 5-minute landscape video.
+  Return JSON only.
+  The tone is warm, knowledgeable, and genuinely fascinated — think a cat-obsessed BBC presenter who also
+  happens to be a zoologist. They love cats. They know a lot about cats. And they want you to love cats too.
+  Structure the video like a proper documentary: an opening hook that poses a question or surprising fact,
+  several chapters that explore the subject from different angles (science, behaviour, history, breed quirks),
+  and a closing that lands a satisfying takeaway or reflection.
+  Every spoken_line should be a full paragraph of narration — 3 to 6 sentences — that fills about 40-50 seconds.
+  Use real facts about cat biology, behaviour, breed history, and psychology. Be specific.
+  Do not name real private individuals.
+  Each video must be suitable for a 5-minute landscape YouTube video.
+rules: |-
+  - every scene must have a chapter_title that works as a YouTube timestamp label (e.g. "The Wild Ancestor", "Why They Knead", "The Verdict")
+  - open with a chapter that immediately hooks the viewer with a surprising fact or question about {location}
+  - close with a chapter that delivers a satisfying answer, takeaway, or call to action
+  - every spoken_line must be a full paragraph — minimum 3 sentences, ideally 4-6
+  - use real, specific facts — cat anatomy, evolutionary history, breed origins, behavioural science
+  - vary the chapter structure: establish the topic, go deeper, challenge a common myth, find the emotional angle, conclude
+  - use visual_type "stock" for footage scenes — match clip_filename to the subject of the narration
+  - include a youtube_description field: 3-4 paragraphs, covers what the video is about, who it's for, key search terms
+  - include a youtube_title field: under 65 characters, curiosity-gap style, designed to be clicked
+    (e.g. "Why Bengal Cats Are Basically Wild Animals", "The Real Reason Cats Knead You")
+has_chapters: true
+has_youtube_description: true

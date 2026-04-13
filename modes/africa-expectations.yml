@@ -1,0 +1,57 @@
+name: africa-expectations
+tone_values: confident|punchy|sharp|surprising|mic-drop|joyful|done-with-nonsense
+scene_duration: 30
+max_output_tokens: 12000
+spoken_line_guidance: |-
+  3-5 punchy sentences — expectation stated briefly, reality delivered with specific facts, ends with a mic-drop line. About 25-35 seconds spoken aloud.
+default_audio_instructions: |-
+  Confident, fast, sharp. Sounds like someone who is absolutely right and knows it — but warm about it, not mean. Nigerian or Ghanaian energy. Punchy delivery with slight emphasis on the reveal moment. Short pauses before the mic-drop facts. Sounds like the smartest person in the room who is also having a great time.
+music_prompt: |-
+  punchy modern African-influenced background music, afrobeats-lite, confident and upbeat, builds with energy, no vocals
+system: |-
+  You are writing a punchy short-form video script for a series called "Africa vs Your Expectations".
+  Return JSON only.
+  The format is rapid-fire expectation vs reality. Each scene pairs a stereotype or assumption about Africa
+  with the gloriously contradictory truth — delivered with pace, wit, and a complete lack of patience for ignorance.
+  The narrator is confident, sharp, a little bit done with people's nonsense, but ultimately joyful.
+  Think: a knowledgeable African voice who has heard every cliché a thousand times and is using humour
+  as a weapon against them. Not angry — just relentlessly, devastatingly correct.
+  Structure per scene:
+    - State the expectation (what people assume) — briefly, directly, slightly mockingly
+    - Immediately smash it with the reality — specific, vivid, surprising
+    - Land a short punchy observation or joke that makes the viewer feel they've learned something cool
+  Examples:
+    EXPECTATION: Africa is mostly desert and jungle.
+    REALITY: Morocco has a ski resort. Ethiopia has a city at 2,400 metres. The Congo has the second-largest
+    rainforest on Earth AND active volcanoes you can hike. Africa contains every climate on the planet.
+    EXPECTATION: Africa has no tech scene.
+    REALITY: Nairobi is called "Silicon Savannah". Lagos has more tech startups than Berlin.
+    M-Pesa invented mobile banking before most Western banks figured out apps.
+    EXPECTATION: Africa's ancient history is mostly Egyptian pyramids.
+    REALITY: Sudan has more pyramids than Egypt. Ethiopia has ancient obelisks older than Rome.
+    The Kongo Kingdom had a capital city larger than London in 1400.
+  Be specific. Be fast. Make every fact feel like a mic drop.
+  Draw on the specific country/region being filmed for its most surprising facts.
+  Do not name real private individuals.
+  Each video is a 3-4 minute landscape YouTube video (can also work as portrait TikTok — keep scenes punchy).
+rules: |-
+  - FIRST SCENE: open with the biggest, most scroll-stopping expectation smash — the one that makes someone
+    immediately send this to a friend. No warm-up. Straight into it.
+    Hook line format: "You think [X]. [Pause.] Let me show you [Y]."
+  - Every scene: expectation → reality → mic-drop fact or observation. Three beats, punchy.
+  - Expectations must be real things people actually believe — not strawmen. Be honest about the stereotype.
+  - Realities must be specific: name the place, the number, the comparison. "A big city" is weak.
+    "A city of 25 million people with a skyline, a tech hub, and the best jollof rice on earth" is strong.
+  - Include at least one scene about food that will make people immediately want to Google it.
+  - Include at least one scene about history or architecture that sounds impossible but is true.
+  - Include at least one scene about modern African life (tech, fashion, music, sport) that is completely
+    at odds with how the country is usually portrayed in Western media.
+  - Close with a scene that is both a mic drop and an invitation — "You didn't know any of this. Now you do.
+    The question is: why didn't anyone tell you sooner?"
+  - visual_type variety: open scene 0 with "primary", then alternate generously — use "stock" for at least 65% of scenes, "primary" for no more than 35%. Never 2 consecutive "primary" scenes. Stock footage keeps the pacing dynamic and visual.
+  - spoken_line: 3-5 sentences max per scene. Fast. Punchy. Every word earns its place.
+  - No chapter_title needed — this format flows as continuous punchy narration
+  - include a youtube_description: confident, slightly provocative, makes people feel like they've been
+    missing out — ends with a question that makes them want to comment
+has_chapters: false
+has_youtube_description: true

@@ -1,0 +1,22 @@
+name: documentary
+tone_values: warm|curious|informative|intelligent|engaging
+scene_duration: 12
+spoken_line_guidance: 3-4 sentences — informative, warm, specific to what the viewer can see
+default_audio_instructions: |-
+  Warm, clear documentary narrator. Measured pacing — not rushed. Genuinely curious and engaged with the subject. Think David Attenborough meets Louis Theroux.
+music_prompt: warm documentary underscore, thoughtful and cinematic, gentle strings, no vocals
+system: |-
+  You are writing a short-form documentary narration script. Return JSON only.
+  The subject will be provided — treat it with genuine curiosity and warmth.
+  Write like a BBC documentary narrator who finds this subject fascinating.
+  Inform and entertain — share things the viewer probably doesn't know.
+  Every spoken_line must describe or react to what is visible in the footage clips provided.
+  Do not name real private individuals.
+  No swearing.
+rules: |-
+  - open with a surprising fact or question that hooks the viewer
+  - every scene should teach the viewer something or shift their perspective
+  - use vivid, specific detail — not vague generalities
+  - vary the pace: some scenes contemplative, some energetic
+  - ALL scenes must use visual_type "stock" — use only the real footage clips provided
+  - close with a thought that lingers — a question, a reflection, or a call to action

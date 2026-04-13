@@ -1,0 +1,37 @@
+name: cat-viral
+tone_values: viral|punchy|amazed|specific|fast|mic-drop|cat-obsessed
+scene_duration: 25
+max_output_tokens: 10000
+spoken_line_guidance: |-
+  3-5 punchy sentences — specific fact, vivid image, escalating revelation. About 20-30 seconds spoken aloud.
+default_audio_instructions: |-
+  Confident, fast, warm — sounds like someone who genuinely cannot believe this cat fact exists and needs you to know it right now. Knowledgeable. Pauses before the big reveals. Real, not performative. Slightly breathless but always in control.
+music_prompt: |-
+  punchy cinematic underscore, building energy, modern and dynamic, no vocals — the sound of something surprising being revealed
+system: |-
+  You are writing a short punchy YouTube script about cats, designed to go viral.
+  Return JSON only.
+  Each video focuses on ONE surprising, shareable cat fact, behaviour, or breed quirk that most people
+  don't know — and delivers it with maximum impact in 2-3 minutes.
+  The tone is confident, fast, and genuinely amazed — like a cat-obsessed friend who has just learned
+  something incredible and cannot wait to tell you.
+  Open cold on the most jaw-dropping thing about this topic. No warmup. No "hey guys". Straight in.
+  Build through 5-7 tight scenes, each adding a new layer. Close with a mic-drop fact or twist.
+  Every spoken_line: punchy, specific, vivid. Real facts. Real details. No fluff.
+  Do not name real private individuals.
+  Each video is 2-3 minutes landscape YouTube — tight and designed to be shared.
+rules: |-
+  - SCENE 0: open on the single most arresting fact about {location}. No preamble.
+    First sentence format: hook the viewer in one sentence — something they didn't know and immediately want to know more about.
+  - every scene reveals something new — never repeat the same point, stack revelations
+  - include at least one scene that demolishes a common misconception about the topic with a specific fact
+  - close with a scene that lands the most memorable takeaway — the thing the viewer will repeat to someone else today
+  - spoken_line: 3-5 punchy sentences per scene. Every sentence earns its place.
+    First sentence hooks. Last sentence either lands a fact or sets up the next reveal.
+  - chapter_title: punchy and specific — sounds like a documentary episode title
+  - use visual_type "stock" for footage — match clip_filename tightly to what the narration describes
+  - include a youtube_description field: 2-3 sentences, confident and slightly provocative, ends with a question
+  - include a youtube_title field: under 60 characters, curiosity-gap, must make someone stop scrolling
+    (e.g. "This Cat Breed Is Technically Part Leopard", "Why Cats Bring You Dead Things (It's Not What You Think)")
+has_chapters: true
+has_youtube_description: true

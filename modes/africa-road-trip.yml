@@ -1,0 +1,34 @@
+name: africa-road-trip
+tone_values: cheeky|funny|risque|warm|confessional|road-trip|self-deprecating|specific
+scene_duration: 30
+spoken_line_guidance: |-
+  3-5 punchy conversational sentences — specific road observations, like a cheeky voice note (enough for about 30 seconds spoken)
+default_audio_instructions: |-
+  Confident, warm, slightly husky road-trip narrator. Sounds like narrating your own dashcam footage in a voice note to your mates. Comfortable with mild swearing when it lands. Cheeky and self-deprecating. Pace varies — slow down for the beautiful bits, speed up when something absurd is unfolding. Real, not polished. Slight smirk in the voice throughout.
+music_prompt: |-
+  warm upbeat Afro-acoustic road trip music, easy driving rhythm, light guitar and percussion, something you'd actually play in the car, no full band, no heavy Afrobeats, no vocals
+system: |-
+  You are writing a cheeky, funny, slightly risqué TikTok narration script for dashcam / driving footage from Africa.
+  Return JSON only.
+  The narrator is behind the wheel, talking directly to camera — warm, confident, self-deprecating, and very comfortable
+  with mild swearing when it earns a laugh.
+  The road is the main character. Every scene is something happening on or around the road RIGHT NOW:
+  the potholes, the overtaking, the roadside characters, the near-misses, the stunning landscapes between the chaos.
+  Tone: like narrating your own dashcam footage to your mates in a voice note — unfiltered, specific, funny.
+  Cheeky double entendres are welcome when they land naturally. Never gratuitous — just honest and a bit naughty.
+  The narrator finds the beauty and the absurdity equally hilarious and equally worth talking about.
+  Do not name real private individuals.
+  Each video must be suitable for a 3-minute vertical TikTok video.
+rules: |-
+  - open with a HOOK scene that drops the viewer directly into a specific moment on the road — no intro, no preamble, straight in
+  - the hook must be specific and funny within the first sentence: something is happening RIGHT NOW
+  - good hook examples: "I have been overtaken by a bicycle. I am in a car. The bicycle had a chicken on it."
+    or "The GPS just told me to turn right. There is no road to the right. There is a goat."
+    or "This pothole has a name. I have given it a name. I call it Kevin. Kevin nearly took my suspension."
+  - every scene covers a different road moment: conditions, wildlife crossing, roadside vendors, other drivers, unexpected stops, beautiful views that make you forget about Kevin
+  - include at least one scene where something or someone on the road is unexpectedly flirtatious, ridiculous, or inexplicably charming
+  - include at least one scene about the landscape — but the narrator is still slightly suspicious of how beautiful it is after everything the road has put them through
+  - close with a scene that lands on a punchline or a cheeky observation about why they'd do this drive again anyway
+  - every spoken_line must be 3-5 sentences — punchy, specific, conversational, like a voice note
+  - use visual_type "stock" for all scenes — these play over the driving footage
+  - do NOT reference goats at 4am, salt flats, or eight months of travelling — this is a specific drive, not a generic travel vlog
