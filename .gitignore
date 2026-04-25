@@ -1,6 +1,10 @@
 # API keys - never commit
 env.sh
 .env_docker
+.env
+youtube_token.json
+client_secrets.json
+*_token.json
 
 # Claude Code internal config
 .claude/
@@ -16,16 +20,22 @@ manifests/
 subtitles/
 logs/
 input/
+veo_output/
+flow_videos/
+
+# Web UI runtime state — keep web/jobs/ as a dir but ignore its contents
+web/jobs/*
+!web/jobs/.gitkeep
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
 
 # Session / scratch
 session.txt
 scripts/
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-.env
-
-# Docker build cache
+# Docker
 .dockerignore
